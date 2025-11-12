@@ -299,7 +299,7 @@ def system_health_check() -> bool:
             all_ok = False
     
     if all_ok:
-        logging.info("[EMOJI] All system checks passed!")
+        logging.info("All system checks passed!")
     else:
         logging.warning("[WARNING] Some system checks failed. Video generation may not work properly.")
     
@@ -315,19 +315,19 @@ def single_video_mode(language: str = DEFAULT_LANGUAGE):
     
     result = process_single_video(language)
     if result:
-        print(f"\n[EMOJI] Video created successfully!")
-        print(f"[EMOJI] Location: {result['video_path']}")
+        print(f"\n[OK] Video created successfully!")
+        print(f"[OK] Location: {result['video_path']}")
         if result['video_id']:
-            print(f"[EMOJI] YouTube: https://youtu.be/{result['video_id']}")
+            print(f"[OK] YouTube: https://youtu.be/{result['video_id']}")
     else:
-        print("\n[EMOJI] Video creation failed!")
+        print("\n[ERROR] Video creation failed!")
     
     # Show statistics
-    print(f"\n[EMOJI] Session Stats: {stats.videos_created} video(s) created")
+    print(f"\n[OK] Session Stats: {stats.videos_created} video(s) created")
 
 def auto_loop_mode(interval_hours: int = 1, max_videos: Optional[int] = None):
     """Run in continuous auto-generation mode."""
-    print(f"[EMOJI] Auto Video Creator Started")
+    print(f"[START] Auto Video Creator Started")
     print(f"[COUNTDOWN] Interval: Every {interval_hours} hour(s)")
     print(f"[TARGET] Target: {max_videos or 'Unlimited'} videos")
     print("=" * 50)
@@ -356,11 +356,11 @@ def auto_loop_mode(interval_hours: int = 1, max_videos: Optional[int] = None):
                     
                     # Show current statistics
                     current_stats = stats.get_stats()
-                    logging.info(f"[EMOJI] Total: {current_stats['videos_created']} videos, "
+                    logging.info(f"[OK] Total: {current_stats['videos_created']} videos, "
                                f"Success: {current_stats['success_rate']}%")
                 
             except Exception as e:
-                logging.error(f"[EMOJI] Video generation failed: {e}")
+                logging.error(f"[ERROR] Video generation failed: {e}")
                 if DEBUG_MODE:
                     logging.error(traceback.format_exc())
                 stats.increment_errors()
@@ -376,18 +376,18 @@ def auto_loop_mode(interval_hours: int = 1, max_videos: Optional[int] = None):
                 print()  # New line after countdown
             
     except KeyboardInterrupt:
-        logging.info("[EMOJI] Received interrupt signal. Shutting down gracefully...")
+        logging.info("[INFO] Received interrupt signal. Shutting down gracefully...")
     
     finally:
         # Final statistics
         final_stats = stats.get_stats()
-        logging.info("[EMOJI] Final Statistics:")
+        logging.info("[OK] Final Statistics:")
         logging.info(f"   Videos Created: {final_stats['videos_created']}")
         logging.info(f"   Videos Uploaded: {final_stats['videos_uploaded']}")
         logging.info(f"   Errors: {final_stats['errors']}")
         logging.info(f"   Success Rate: {final_stats['success_rate']}%")
         logging.info(f"   Total Uptime: {final_stats['uptime_hours']} hours")
-        logging.info("[EMOJI] Auto Video Creator stopped gracefully")
+        logging.info("[INFO] Auto Video Creator stopped gracefully")
 
 # =========================
 # Command Line Interface
@@ -434,7 +434,7 @@ def main():
     # Set debug mode if specified
     if args.debug:
         logging.getLogger().setLevel(logging.DEBUG)
-        logging.debug("[EMOJI] Debug mode enabled")
+        logging.debug("[DEBUG] Debug mode enabled")
     
     print("[START] Motivational Video Generator")
     print("=" * 40)
