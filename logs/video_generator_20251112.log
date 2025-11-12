@@ -1,0 +1,31 @@
+2025-11-12 17:58:09,744 - ERROR - 💥 Fatal error: 'charmap' codec can't encode character '\U0001f525' in position 0: character maps to <undefined>
+2025-11-12 17:58:32,332 - ERROR - [FATAL] Fatal error: 'charmap' codec can't encode character '\U0001f525' in position 0: character maps to <undefined>
+2025-11-12 17:59:32,272 - ERROR - [FATAL] Fatal error: 'charmap' codec can't encode character '\U0001f525' in position 0: character maps to <undefined>
+2025-11-12 17:59:58,957 - ERROR - [FATAL] Fatal error: 'charmap' codec can't encode character '\U0001f525' in position 0: character maps to <undefined>
+2025-11-12 18:00:31,672 - ERROR - [FATAL] Fatal error: 'charmap' codec can't encode character '\u23f0' in position 0: character maps to <undefined>
+2025-11-12 18:03:35,760 - INFO - [CONFIG] Running system health check...
+2025-11-12 18:03:35,763 - INFO - [OK] All output directories ready in: C:\n8n-shorts\motivational_video_generator\output
+2025-11-12 18:03:35,763 - INFO -   [OK] Output directories
+2025-11-12 18:03:35,763 - INFO -   [OK] FFmpeg
+2025-11-12 18:03:35,764 - INFO - [EMOJI] All system checks passed!
+2025-11-12 18:03:35,764 - INFO - [START] Starting video #1
+2025-11-12 18:03:35,764 - INFO - [START] Starting video generation pipeline...
+2025-11-12 18:03:37,489 - INFO - [QUOTE] Quote: "I think we dream so we don't have to be apart so long. If we're in each other's dreams, we can play together all night." - Bill Watterson (from API Ninjas)
+2025-11-12 18:03:40,614 - INFO - [OK] Background image created
+2025-11-12 18:03:41,205 - INFO - [OK] Quote image created
+2025-11-12 18:03:45,789 - INFO - [OK] Voice audio generated
+2025-11-12 18:03:45,810 - INFO - [OK] Background music selected
+2025-11-12 18:03:54,284 - INFO - [OK] Video created: motivational_Bill_Watterson_1762950825.mp4
+2025-11-12 18:04:01,559 - INFO - [OK] SEO metadata generated
+2025-11-12 18:04:01,562 - INFO - [OK] Metadata saved
+2025-11-12 18:04:01,562 - INFO - [OK] Successfully generated video #1
+2025-11-12 18:04:01,563 - INFO - [EMOJI] Total: 1 videos, Success: 100.0%
+2025-11-12 18:04:01,564 - INFO - ⏳ Waiting 1 hour(s) until next video...
+2025-11-12 18:05:31,473 - INFO - [EMOJI] Received interrupt signal. Shutting down gracefully...
+2025-11-12 18:05:31,475 - INFO - [EMOJI] Final Statistics:
+2025-11-12 18:05:31,476 - INFO -    Videos Created: 1
+2025-11-12 18:05:31,477 - INFO -    Videos Uploaded: 0
+2025-11-12 18:05:31,477 - INFO -    Errors: 0
+2025-11-12 18:05:31,478 - INFO -    Success Rate: 100.0%
+2025-11-12 18:05:31,481 - INFO -    Total Uptime: 0.03 hours
+2025-11-12 18:05:31,483 - INFO - [EMOJI] Auto Video Creator stopped gracefully
