@@ -14,7 +14,7 @@ class VideoComposer:
 
     def mix_audio_and_make_video(
         self,
-        image_path: str, 
+        image_path: str | list, 
         voice_path: str, 
         music_path: Optional[str], 
         output_video_path: str,
@@ -75,11 +75,18 @@ class VideoComposer:
                 print(f"[ERROR] Video creation failed: {e}")
                 return False
 
-    def validate_input_files(self, image_path: str, voice_path: str, music_path: Optional[str]) -> bool:
-        """Validate that all required input files exist."""
-        if not os.path.exists(image_path):
-            print(f"[ERROR] Image file not found: {image_path}")
-            return False
+    def validate_input_files(self, image_path: str | list, voice_path: str, music_path: Optional[str]) -> bool:
+        """Validate that all required input files exist.
+
+        `image_path` may be a single path (str) or a list of image paths.
+        """
+        # Normalize to list for validation
+        image_paths = [image_path] if isinstance(image_path, str) else list(image_path)
+
+        for img in image_paths:
+            if not os.path.exists(img):
+                print(f"[ERROR] Image file not found: {img}")
+                return False
             
         if not os.path.exists(voice_path):
             print(f"[ERROR] Voice file not found: {voice_path}")
@@ -94,9 +101,10 @@ class VideoComposer:
             print("[ERROR] Voice file is empty")
             return False
             
-        if os.path.getsize(image_path) == 0:
-            print("[ERROR] Image file is empty")
-            return False
+        for img in image_paths:
+            if os.path.getsize(img) == 0:
+                print(f"[ERROR] Image file is empty: {img}")
+                return False
             
         return True
 
@@ -205,39 +213,77 @@ class VideoComposer:
     def create_video(
         self,
         ffmpeg_path: str,
-        image_path: str,
+        image_path: str | list,
         audio_path: str,
         output_path: str
     ) -> bool:
-        """Create video from image and audio."""
-        
+        """Create video from one or multiple images and an audio track.
+
+        If `image_path` is a list, this will create a slideshow that divides the
+        audio duration equally across the images.
+        """
         # Ensure output directory exists
         os.makedirs(os.path.dirname(output_path), exist_ok=True)
-        
-        cmd = [
-            ffmpeg_path, "-y",
-            "-loop", "1",
-            "-i", os.path.abspath(image_path),
-            "-i", os.path.abspath(audio_path),
-            "-c:v", "libx264",
-            "-tune", "stillimage",
-            "-vf", f"scale={VIDEO_WIDTH}:{VIDEO_HEIGHT}:flags=lanczos",
-            "-r", str(VIDEO_FPS),
-            "-pix_fmt", "yuv420p",
-            "-c:a", "copy",  # Copy already encoded audio
-            "-shortest",
-            "-movflags", "+faststart",  # Enable streaming
-            "-fflags", "+genpts",
-            os.path.abspath(output_path)
-        ]
-        
+
+        # Normalize images to list
+        images = [image_path] if isinstance(image_path, str) else list(image_path)
+
+        # Determine audio duration
+        audio_duration = get_audio_duration(ffmpeg_path, audio_path)
+        if audio_duration <= 0:
+            print("[ERROR] Could not determine audio duration for video creation")
+            return False
+
+        # If only one image, use the simple single-image command
+        if len(images) == 1:
+            cmd = [
+                ffmpeg_path, "-y",
+                "-loop", "1",
+                "-i", os.path.abspath(images[0]),
+                "-i", os.path.abspath(audio_path),
+                "-c:v", "libx264",
+                "-tune", "stillimage",
+                "-vf", f"scale={VIDEO_WIDTH}:{VIDEO_HEIGHT}:flags=lanczos",
+                "-r", str(VIDEO_FPS),
+                "-pix_fmt", "yuv420p",
+                "-c:a", "copy",  # Copy already encoded audio
+                "-shortest",
+                "-movflags", "+faststart",  # Enable streaming
+                "-fflags", "+genpts",
+                os.path.abspath(output_path)
+            ]
+
+        else:
+            # Multiple images: build inputs and filter_complex to concat them
+            num = len(images)
+            seg = audio_duration / num
+
+            cmd = [ffmpeg_path, "-y"]
+            for img in images:
+                cmd.extend(["-loop", "1", "-t", f"{seg:.3f}", "-i", os.path.abspath(img)])
+
+            # Add audio input (after image inputs)
+            cmd.extend(["-i", os.path.abspath(audio_path)])
+
+            # Build filter_complex: scale each input then concat
+            vf_parts = []
+            for i in range(num):
+                vf_parts.append(f"[{i}:v]scale={VIDEO_WIDTH}:{VIDEO_HEIGHT}:flags=lanczos,setsar=1,format=yuv420p[v{i}]")
+
+            concat_inputs = ''.join(f"[v{i}]" for i in range(num))
+            vf_parts.append(f"{concat_inputs}concat=n={num}:v=1:a=0,format=yuv420p[vout]")
+
+            filter_complex = ';'.join(vf_parts)
+
+            cmd.extend(["-filter_complex", filter_complex, "-map", "[vout]", "-map", f"{num}:a", "-r", str(VIDEO_FPS), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "copy", "-shortest", os.path.abspath(output_path)])
+
         try:
             result = subprocess.run(
                 cmd,
                 check=True,
                 capture_output=True,
                 text=True,
-                timeout=120  # 2 minute timeout for video creation
+                timeout=300  # 5 minute timeout for video creation
             )
             return True
         except subprocess.TimeoutExpired:
@@ -253,9 +299,18 @@ class VideoComposer:
 _video_composer = VideoComposer()
 
 # Legacy function for backward compatibility
-def mix_audio_and_make_video(image_path: str, voice_path: str, music_path: Optional[str], output_video_path: str) -> bool:
-    """Legacy function for video composition."""
-    return _video_composer.mix_audio_and_make_video(image_path, voice_path, music_path, output_video_path)
+def mix_audio_and_make_video(image_path: str | list, voice_path: str, music_path: Optional[str], output_video_path: str) -> bool:
+    """Legacy wrapper for video composition.
+
+    Accepts either a single image path (str) or a list of image paths. When a list
+    is provided, the images will be used to create a slideshow that matches the
+    audio duration (or the enforced minimum duration).
+    """
+    # Allow passing a single path for backwards-compatibility
+    if isinstance(image_path, (list, tuple)):
+        return _video_composer.mix_audio_and_make_video(image_path, voice_path, music_path, output_video_path)
+    else:
+        return _video_composer.mix_audio_and_make_video([image_path], voice_path, music_path, output_video_path)
 
 # Utility function to verify video file
 def verify_video_file(video_path: str, min_duration: float = 1.0) -> bool:

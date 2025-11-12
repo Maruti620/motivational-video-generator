@@ -4,7 +4,7 @@ import json
 import logging
 import traceback
 from datetime import datetime, timedelta
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List
 from pathlib import Path
 
 # Import modules
@@ -126,29 +126,34 @@ def process_single_video(language: str = DEFAULT_LANGUAGE) -> Optional[Dict[str,
         stats.increment_errors()
         return None
 
-    # Step 2: Generate Background Image
-    bg_path = OUTPUT_DIR / "images" / f"bg_{int(time.time())}.jpg"
-    try:
-        if not get_background_image(str(bg_path)):
-            logging.error("[ERROR] Background image generation failed")
-            stats.increment_errors()
-            return None
-        logging.info("[OK] Background image created")
-    except Exception as e:
-        logging.error(f"[ERROR] Background image failed: {e}")
-        stats.increment_errors()
-        return None
+    # Step 2/3: Generate multiple background + quote images (5 slides)
+    image_paths: List[Path] = []
+    num_images = 5
+    for i in range(num_images):
+        bg_path = OUTPUT_DIR / "images" / f"bg_{int(time.time())}_{i}.jpg"
+        try:
+            if not get_background_image(str(bg_path)):
+                logging.warning(f"[WARNING] Background image generation failed for slide {i}")
+                continue
+            logging.info(f"[OK] Background image created for slide {i}")
+        except Exception as e:
+            logging.warning(f"[WARNING] Background image failed for slide {i}: {e}")
+            continue
 
-    # Step 3: Create Quote Image
-    quote_img_path = OUTPUT_DIR / "images" / f"quote_{int(time.time())}.jpg"
-    try:
-        if not create_quote_image(str(bg_path), quote, author, language, str(quote_img_path)):
-            logging.error("[ERROR] Quote image creation failed")
-            stats.increment_errors()
-            return None
-        logging.info("[OK] Quote image created")
-    except Exception as e:
-        logging.error(f"[ERROR] Quote image failed: {e}")
+        # Create quote image on top of the background
+        quote_img_path = OUTPUT_DIR / "images" / f"quote_{int(time.time())}_{i}.jpg"
+        try:
+            if not create_quote_image(str(bg_path), quote, author, language, str(quote_img_path)):
+                logging.warning(f"[WARNING] Quote image creation failed for slide {i}")
+                continue
+            logging.info(f"[OK] Quote image created for slide {i}")
+            image_paths.append(quote_img_path)
+        except Exception as e:
+            logging.warning(f"[WARNING] Quote image failed for slide {i}: {e}")
+            continue
+
+    if not image_paths:
+        logging.error("[ERROR] No quote images could be created")
         stats.increment_errors()
         return None
 
@@ -179,7 +184,9 @@ def process_single_video(language: str = DEFAULT_LANGUAGE) -> Optional[Dict[str,
     video_path = OUTPUT_DIR / "videos" / video_filename
     
     try:
-        if not mix_audio_and_make_video(str(quote_img_path), str(voice_path), music_file, str(video_path)):
+        # Pass list of slide images to the video composer
+        image_strs = [str(p) for p in image_paths]
+        if not mix_audio_and_make_video(image_strs, str(voice_path), music_file, str(video_path)):
             logging.error("[ERROR] Video creation failed")
             stats.increment_errors()
             return None

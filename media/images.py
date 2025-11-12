@@ -40,7 +40,7 @@ class ImageGenerator:
         if not PEXELS_KEY:
             return False
             
-        print("[EMOJI] Searching Pexels for background image...")
+        print("[SEARCH] Searching Pexels for background image...")
         
         for term in random.sample(self.search_terms, min(3, len(self.search_terms))):
             data = safe_request_json(
@@ -80,7 +80,7 @@ class ImageGenerator:
         if not PIXABAY_KEY:
             return False
             
-        print("[EMOJI] Searching Pixabay for background image...")
+        print("[SEARCH] Searching Pixabay for background image...")
         
         data = safe_request_json(
             "https://pixabay.com/api/",
@@ -116,7 +116,7 @@ class ImageGenerator:
 
     def create_fallback_image(self, dest_path: str) -> bool:
         """Create a gradient fallback background."""
-        print("[EMOJI] Creating fallback background image...")
+        print("[CREATE] Creating fallback background image...")
         
         try:
             # Create a gradient background
