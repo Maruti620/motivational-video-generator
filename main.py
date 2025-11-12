@@ -1,5 +1,6 @@
 import os
 import time
+import hashlib
 import json
 import logging
 import traceback
@@ -128,29 +129,79 @@ def process_single_video(language: str = DEFAULT_LANGUAGE) -> Optional[Dict[str,
 
     # Step 2/3: Generate multiple background + quote images (5 slides)
     image_paths: List[Path] = []
+    seen_hashes = set()
     num_images = 5
     for i in range(num_images):
-        bg_path = OUTPUT_DIR / "images" / f"bg_{int(time.time())}_{i}.jpg"
-        try:
-            if not get_background_image(str(bg_path)):
-                logging.warning(f"[WARNING] Background image generation failed for slide {i}")
+        attempt = 0
+        max_attempts = 6
+        created = False
+        while attempt < max_attempts and not created:
+            bg_path = OUTPUT_DIR / "images" / f"bg_{int(time.time())}_{i}_{attempt}.jpg"
+            try:
+                if not get_background_image(str(bg_path)):
+                    logging.warning(f"[WARNING] Background image generation failed for slide {i} attempt {attempt}")
+                    attempt += 1
+                    time.sleep(0.2)
+                    continue
+                logging.info(f"[OK] Background image created for slide {i} attempt {attempt}")
+            except Exception as e:
+                logging.warning(f"[WARNING] Background image failed for slide {i} attempt {attempt}: {e}")
+                attempt += 1
+                time.sleep(0.2)
                 continue
-            logging.info(f"[OK] Background image created for slide {i}")
-        except Exception as e:
-            logging.warning(f"[WARNING] Background image failed for slide {i}: {e}")
-            continue
 
-        # Create quote image on top of the background
-        quote_img_path = OUTPUT_DIR / "images" / f"quote_{int(time.time())}_{i}.jpg"
-        try:
-            if not create_quote_image(str(bg_path), quote, author, language, str(quote_img_path)):
-                logging.warning(f"[WARNING] Quote image creation failed for slide {i}")
+            # Create quote image on top of the background
+            quote_img_path = OUTPUT_DIR / "images" / f"quote_{int(time.time())}_{i}_{attempt}.jpg"
+            try:
+                if not create_quote_image(str(bg_path), quote, author, language, str(quote_img_path)):
+                    logging.warning(f"[WARNING] Quote image creation failed for slide {i} attempt {attempt}")
+                    # remove background file to avoid clutter
+                    try:
+                        os.remove(bg_path)
+                    except Exception:
+                        pass
+                    attempt += 1
+                    time.sleep(0.2)
+                    continue
+
+                # Compute hash to ensure uniqueness
+                h = hashlib.sha256()
+                with open(quote_img_path, 'rb') as fh:
+                    while True:
+                        chunk = fh.read(8192)
+                        if not chunk:
+                            break
+                        h.update(chunk)
+                digest = h.hexdigest()
+                if digest in seen_hashes:
+                    logging.info(f"[INFO] Duplicate image detected for slide {i} attempt {attempt}, retrying")
+                    # remove duplicate file(s)
+                    try:
+                        os.remove(quote_img_path)
+                        os.remove(bg_path)
+                    except Exception:
+                        pass
+                    attempt += 1
+                    time.sleep(0.2)
+                    continue
+
+                # Unique image confirmed
+                seen_hashes.add(digest)
+                logging.info(f"[OK] Quote image created for slide {i} (attempt {attempt})")
+                image_paths.append(quote_img_path)
+                created = True
+            except Exception as e:
+                logging.warning(f"[WARNING] Quote image failed for slide {i} attempt {attempt}: {e}")
+                try:
+                    os.remove(bg_path)
+                except Exception:
+                    pass
+                attempt += 1
+                time.sleep(0.2)
                 continue
-            logging.info(f"[OK] Quote image created for slide {i}")
-            image_paths.append(quote_img_path)
-        except Exception as e:
-            logging.warning(f"[WARNING] Quote image failed for slide {i}: {e}")
-            continue
+
+        if not created:
+            logging.warning(f"[WARNING] Could not create unique image for slide {i} after {max_attempts} attempts")
 
     if not image_paths:
         logging.error("[ERROR] No quote images could be created")
