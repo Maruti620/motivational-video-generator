@@ -13,6 +13,7 @@ from quotes.quote_sources import get_quote, get_quote_with_metadata, Quote
 from media.images import get_background_image, create_quote_image
 from media.audio import create_tts, get_background_music
 from media.video import mix_audio_and_make_video
+from media.youtube_optimizer import auto_edit_for_youtube
 from seo.metadata import generate_seo_meta
 from youtube.uploader import upload_video_with_metadata, validate_youtube_credentials
 from utils.helpers import safe_filename, ensure_directory, cleanup_old_files
@@ -108,7 +109,7 @@ def ensure_output_directories() -> bool:
 # =========================
 # Single Video Generation
 # =========================
-def process_single_video(language: str = DEFAULT_LANGUAGE) -> Optional[Dict[str, Any]]:
+def process_single_video(language: str = DEFAULT_LANGUAGE, category: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """
     Generate a single motivational video with full pipeline.
     
@@ -119,7 +120,8 @@ def process_single_video(language: str = DEFAULT_LANGUAGE) -> Optional[Dict[str,
     
     # Step 1: Get Quote
     try:
-        quote_obj = get_quote_with_metadata()
+        # Pass category through to the quote fetcher (if provided)
+        quote_obj = get_quote_with_metadata(category)
         quote, author = quote_obj.text, quote_obj.author
         logging.info(f'[QUOTE] Quote: "{quote}" - {author} (from {quote_obj.source})')
     except Exception as e:
@@ -130,7 +132,7 @@ def process_single_video(language: str = DEFAULT_LANGUAGE) -> Optional[Dict[str,
     # Step 2/3: Generate multiple background + quote images (5 slides)
     image_paths: List[Path] = []
     seen_hashes = set()
-    num_images = 5
+    num_images = 8
     for i in range(num_images):
         attempt = 0
         max_attempts = 6
@@ -208,14 +210,16 @@ def process_single_video(language: str = DEFAULT_LANGUAGE) -> Optional[Dict[str,
         stats.increment_errors()
         return None
 
-    # Step 4: Generate Text-to-Speech
+    # Step 4: Generate Text-to-Speech with closing CTA
     voice_path = OUTPUT_DIR / "audio" / f"voice_{safe_filename(author)}_{int(time.time())}.mp3"
     try:
-        if not create_tts(quote, author, str(voice_path)):
+        # Add closing message to the quote
+        full_text = f"{quote}. —. "
+        if not create_tts(full_text, author, str(voice_path)):
             logging.error("[ERROR] TTS generation failed")
             stats.increment_errors()
             return None
-        logging.info("[OK] Voice audio generated")
+        logging.info("[OK] Voice audio generated (with like/subscribe CTA)")
     except Exception as e:
         logging.error(f"[ERROR] TTS failed: {e}")
         stats.increment_errors()
@@ -246,6 +250,20 @@ def process_single_video(language: str = DEFAULT_LANGUAGE) -> Optional[Dict[str,
         logging.error(f"[ERROR] Video creation failed: {e}")
         stats.increment_errors()
         return None
+
+    # Step 6.5: Auto-optimize for YouTube Shorts (NEW!)
+    optimized_video_path = None
+    try:
+        logging.info("[OPTIMIZE] Auto-optimizing video for YouTube Shorts...")
+        optimized_video_path = auto_edit_for_youtube(str(video_path))
+        if optimized_video_path:
+            logging.info(f"[OK] Video optimized: {Path(optimized_video_path).name}")
+            # Use optimized version for upload
+            video_path = Path(optimized_video_path)
+        else:
+            logging.warning("[WARNING] YouTube optimization failed, using original video")
+    except Exception as e:
+        logging.warning(f"[WARNING] YouTube optimization error: {e}, using original video")
 
     # Step 7: Generate SEO Metadata
     try:
@@ -281,6 +299,7 @@ def process_single_video(language: str = DEFAULT_LANGUAGE) -> Optional[Dict[str,
     video_id = None
     if USE_YOUTUBE_UPLOAD:
         try:
+            logging.info(f"[UPLOAD] Preparing to upload file: {video_path}")
             video_id = upload_video_with_metadata(str(video_path), meta)
             if video_id:
                 logging.info(f"[OK] Video uploaded to YouTube: {video_id}")
@@ -366,12 +385,12 @@ def system_health_check() -> bool:
 # =========================
 # Main Execution Modes
 # =========================
-def single_video_mode(language: str = DEFAULT_LANGUAGE):
+def single_video_mode(language: str = DEFAULT_LANGUAGE, category: Optional[str] = None):
     """Generate a single video and exit."""
     print("[START] Single Video Mode")
     print("=" * 50)
     
-    result = process_single_video(language)
+    result = process_single_video(language, category)
     if result:
         print(f"\n[OK] Video created successfully!")
         print(f"[OK] Location: {result['video_path']}")
@@ -390,7 +409,7 @@ def auto_loop_mode(interval_hours: int = 1, max_videos: Optional[int] = None):
     print(f"[TARGET] Target: {max_videos or 'Unlimited'} videos")
     print("=" * 50)
     
-    interval_seconds = interval_hours * 3600
+    interval_seconds = interval_hours * 1800
     videos_generated = 0
     
     # Initial health check
@@ -479,6 +498,11 @@ def main():
         help="Language for quotes and text (default: english)"
     )
     parser.add_argument(
+        "--category",
+        dest="category",
+        help="Optional quote category/theme (e.g. self_improvement, goal_setting, overcoming_challenges)",
+    )
+    parser.add_argument(
         "--debug", 
         action="store_true",
         help="Enable debug mode with verbose logging"
@@ -499,7 +523,8 @@ def main():
     
     try:
         if args.mode == "single":
-            single_video_mode(args.language)
+            # Pass category into single mode (category may be None)
+            single_video_mode(args.language, args.category)
         else:
             auto_loop_mode(args.interval, args.max_videos)
             

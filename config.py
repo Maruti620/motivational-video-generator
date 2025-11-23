@@ -15,14 +15,14 @@ TEMP_DIR = PROJECT_ROOT / "temp"
 # =========================
 VIDEO_WIDTH = 1080
 VIDEO_HEIGHT = 1920
-VIDEO_FPS = 30
+VIDEO_FPS = 60
 VIDEO_BITRATE = "2500k"
 AUDIO_BITRATE = "192k"
 WATERMARK_TEXT = "DigitalDuniyaByMaru"
 
 # Video duration limits (seconds)
-MIN_VIDEO_DURATION = 10
-MAX_VIDEO_DURATION = 60
+MIN_VIDEO_DURATION = 30
+MAX_VIDEO_DURATION = 160
 
 # =========================
 # Audio Settings
@@ -39,28 +39,28 @@ AUDIO_EXTENSIONS = {'.mp3', '.wav', '.m4a', '.aac', '.ogg'}
 # =========================
 # Image Settings
 # =========================
-IMAGE_QUALITY = 95
-BACKGROUND_BRIGHTNESS = 0.7
+IMAGE_QUALITY = 99
+BACKGROUND_BRIGHTNESS = 0.8
 BACKGROUND_CONTRAST = 0.9
 
 # Font settings
 FONT_PATHS = {
-    "english": PROJECT_ROOT / "fonts" / "Poppins" / "Poppins-Black.ttf",
+    "english": PROJECT_ROOT / "fonts" / "Poppins" / "Poppins-Regular.ttf",
     "hindi": PROJECT_ROOT / "fonts" / "Anek_Kannada" / "AnekKannada-VariableFont_wdth,wght.ttf",
     "kannada": PROJECT_ROOT / "fonts" / "Noto_Sans" / "NotoSans-Italic-VariableFont_wdth,wght.ttf"
 }
 
 FONT_SIZES = {
-    "quote": 64,
-    "author": 36,
-    "watermark": 28
+    "quote": 42,
+    "author": 20,
+    "watermark": 15
 }
 
 # =========================
 # API Keys (Priority: Environment Variables > Hardcoded)
 # =========================
 API_NINJAS_KEY = os.environ.get("API_NINJAS_KEY", "wKbRSqeA8jBtnOoPYMsDNg==kQaVdys4ahj5BK5g")
-FAVQS_KEY = os.environ.get("FAVQS_KEY", "e72a65f4bf4b4d4a9927acea642ff549")
+FAVQS_KEY = os.environ.get("FAVQS_KEY", "e72a65f4bf4b4d4a9927acea642ff549")  
 PEXELS_KEY = os.environ.get("PEXELS_KEY", "TqQ09x24HmyKdKWLSPBqEe4QyOVcSxTSWJxHgxTuCu6hhGKaPZEAQhi")
 PIXABAY_KEY = os.environ.get("PIXABAY_KEY", "53048266-e6c78d1af72d644af2df5823c")
 OPENROUTER_KEY = os.environ.get("OPENROUTER_KEY", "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")
@@ -72,6 +72,9 @@ OPENROUTER_KEY = os.environ.get("OPENROUTER_KEY", "sk-or-v1-a290ca371564fc333945
 DEFAULT_FFMPEG_PATH = os.environ.get("FFMPEG_PATH", 
     r"C:\Users\marut\ffmpeg-8.0-essentials_build_gyan\ffmpeg-8.0-essentials_build\bin\ffmpeg.exe")
 
+# Backwards-compatible alias expected by some modules
+FFMPEG_PATH = DEFAULT_FFMPEG_PATH
+
 # YouTube OAuth
 YOUTUBE_OAUTH_CLIENT_SECRETS = os.environ.get("YOUTUBE_OAUTH_SECRETS", 
     r"C:/Users/marut/Downloads/client_secret_877334116839-lunldn5du5a5rs9g3299c8be6n9jhgjg.apps.googleusercontent.com.json")
@@ -81,7 +84,7 @@ YOUTUBE_TOKEN_FILE = PROJECT_ROOT / "youtube_token.json"
 # Networking & Retry Settings
 # =========================
 REQUEST_TIMEOUT = 12
-MAX_RETRIES = 3
+MAX_RETRIES = 5
 BACKOFF_FACTOR = 1.5
 DOWNLOAD_CHUNK_SIZE = 8192
 MAX_DOWNLOAD_SIZE = 50 * 1024 * 1024  # 50MB
@@ -92,7 +95,7 @@ USER_AGENT = "MotivationalVideoGenerator/1.0"
 # =========================
 # YouTube Upload Settings
 # =========================
-USE_YOUTUBE_UPLOAD = False
+USE_YOUTUBE_UPLOAD = True
 YOUTUBE_SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
 YOUTUBE_CATEGORY_ID = "22"  # People & Blogs
 YOUTUBE_PRIVACY_STATUS = "public"  # Options: "public", "private", "unlisted"
@@ -109,10 +112,17 @@ OPENROUTER_MODELS = [
     "openchat/openchat-7b:free",
 ]
 
+# If you have a local CLI LLM (ollama/localai/gpt4all) you can set
+# the command to run via env var LOCAL_AI_CMD. The prompt will be
+# piped to stdin and stdout is expected to contain the model response.
+# Example (ollama): "ollama run --model llama2 --no-stream"
+LOCAL_AI_CMD = os.environ.get("LOCAL_AI_CMD", "")
+LOCAL_AI_TIMEOUT = int(os.environ.get("LOCAL_AI_TIMEOUT", "30"))
+
 # SEO settings
 MAX_TITLE_LENGTH = 100
 MAX_DESCRIPTION_LENGTH = 5000
-MAX_TAGS_COUNT = 15
+MAX_TAGS_COUNT = 25
 
 # =========================
 # Content Settings
@@ -150,7 +160,7 @@ DEFAULT_SONG_SUGGESTIONS = [
 # Language Settings
 # =========================
 SUPPORTED_LANGUAGES = ["english", "hindi", "kannada"]
-DEFAULT_LANGUAGE = "english"
+DEFAULT_LANGUAGE = "hindi"
 
 # Language-specific settings
 LANGUAGE_CONFIG = {
@@ -186,7 +196,7 @@ MAX_FILENAME_LENGTH = 255
 # =========================
 ENABLE_CLEANUP = True
 CLEANUP_MAX_AGE_HOURS = 24  # Clean files older than 24 hours
-MAX_CONCURRENT_DOWNLOADS = 3
+MAX_CONCURRENT_DOWNLOADS = 5
 
 # =========================
 # Debug & Logging
@@ -211,18 +221,18 @@ def validate_config():
             errors.append(f"Failed to create directory {directory}: {e}")
     
     # Check API keys
-    if not API_NINJAS_KEY or API_NINJAS_KEY == "your_api_ninjas_key_here":
+    if not API_NINJAS_KEY or API_NINJAS_KEY == "wKbRSqeA8jBtnOoPYMsDNg==kQaVdys4ahj5BK5g":
         errors.append("API_NINJAS_KEY is not set or is using placeholder value")
     
-    if not FAVQS_KEY or FAVQS_KEY == "your_favqs_key_here":
+    if not FAVQS_KEY or FAVQS_KEY == "e72a65f4bf4b4d4a9927acea642ff549":
         errors.append("FAVQS_KEY is not set or is using placeholder value")
     
     # Check critical paths
     if USE_YOUTUBE_UPLOAD and not os.path.exists(YOUTUBE_OAUTH_CLIENT_SECRETS):
         errors.append(f"YouTube OAuth secrets file not found: {YOUTUBE_OAUTH_CLIENT_SECRETS}")
     
-    if not os.path.exists(DEFAULT_FFMPEG_PATH):
-        errors.append(f"FFmpeg not found at: {DEFAULT_FFMPEG_PATH}")
+    if not os.path.exists(FFMPEG_PATH):
+        errors.append(f"FFmpeg not found at: {FFMPEG_PATH}")
     
     # Check music directory
     if MUSIC_DIR and not os.path.exists(MUSIC_DIR):
@@ -259,6 +269,6 @@ if __name__ == "__main__":
     print(f"API Keys Present: {bool(API_NINJAS_KEY and FAVQS_KEY)}")
     
     if validate_config():
-        print("[EMOJI] All configuration checks passed!")
+        print("[OK] All configuration checks passed!")
     else:
-        print("[EMOJI] Configuration validation failed!")
+        print("[ERROR] Configuration validation failed!")

@@ -18,7 +18,7 @@ echo "==============================================="
 echo ""
 
 # Set your GitHub username (CHANGE THIS!)
-USERNAME="YOUR_USERNAME"
+USERNAME="Maruti620"
 
 if [ "$USERNAME" = "YOUR_USERNAME" ]; then
     echo "ERROR: Please change YOUR_USERNAME in this script!"

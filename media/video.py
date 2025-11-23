@@ -33,6 +33,15 @@ class VideoComposer:
         if not self.validate_input_files(image_path, voice_path, music_path):
             return False
 
+        # Normalize images to list to calculate total video duration
+        images = [image_path] if isinstance(image_path, str) else list(image_path)
+        num_images = len(images)
+        
+        # Calculate the video duration based on slideshow logic
+        # (each image displays for at least 5 seconds)
+        min_slide_duration = 5.0
+        total_video_duration = num_images * min_slide_duration
+        
         # Create temporary directory with context manager
         with tempfile.TemporaryDirectory(prefix="video_gen_", dir=OUTPUT_DIR) as tmp_dir:
             try:
@@ -52,10 +61,12 @@ class VideoComposer:
                                            channels=AUDIO_CHANNELS, sample_rate=AUDIO_SAMPLE_RATE):
                         return False
                     
+                    # Pass the calculated total video duration so music continues for full length
                     if not self.mix_audio_tracks(ffmpeg_path, voice_wav, music_wav, 
-                                              mixed_audio, voice_volume, music_volume):
+                                              mixed_audio, voice_volume, music_volume,
+                                              total_duration=total_video_duration):
                         return False
-                    print("[AUDIO] Mixed voice + background music")
+                    print("[AUDIO] Mixed voice + background music (music continues for full video)")
                 else:
                     # Just convert voice to final format (use already-converted voice_wav)
                     if not self.convert_audio(ffmpeg_path, voice_wav, mixed_audio,
@@ -159,27 +170,38 @@ class VideoComposer:
         music_path: str,
         output_path: str,
         voice_volume: float = DEFAULT_VOICE_VOLUME,
-        music_volume: float = DEFAULT_MUSIC_VOLUME
+        music_volume: float = DEFAULT_MUSIC_VOLUME,
+        total_duration: Optional[float] = None,
+        voice_delay: float = 5.0
     ) -> bool:
-        """Mix voice and music tracks with volume adjustment."""
+        """Mix voice and music tracks with volume adjustment.
         
-        # Get voice duration to match music length
+        The voice audio starts after voice_delay seconds (default 5s), 
+        while background music loops to fill the total_duration.
+        If total_duration is not specified, it defaults to voice duration with a 30s minimum.
+        """
+        
+        # Get voice duration
         voice_duration = get_audio_duration(ffmpeg_path, voice_path)
         if voice_duration <= 0:
             print("[ERROR] Could not determine voice duration")
             return False
 
-        # Enforce minimum 30 second video duration
-        MIN_VIDEO_DURATION = 30
-        if voice_duration < MIN_VIDEO_DURATION:
-            voice_duration = MIN_VIDEO_DURATION
-            print(f"[INFO] Extending audio to {MIN_VIDEO_DURATION}s (from short quote)")
-
-        # Build filter complex for mixing
+        # If total_duration not specified, enforce minimum 30 second video duration
+        if total_duration is None:
+            MIN_VIDEO_DURATION = 40
+            total_duration = max(voice_duration + voice_delay, MIN_VIDEO_DURATION)
+            if voice_duration < MIN_VIDEO_DURATION:
+                print(f"[INFO] Extending audio to {MIN_VIDEO_DURATION}s (from short quote)")
+        
+        # Build filter complex: 
+        # - Voice is delayed by voice_delay seconds (5s default)
+        # - Music loops to fill total duration
+        # Using "longest" ensures music continues for full duration
         filter_complex = (
-            f"[0:a]volume={voice_volume}[a0];"
+            f"[0:a]adelay={int(voice_delay*1000)}|{int(voice_delay*1000)},volume={voice_volume}[a0];"
             f"[1:a]volume={music_volume},aloop=loop=-1:size=2e+9[a1];"
-            f"[a0][a1]amix=inputs=2:duration=shortest:dropout_transition=0[aout]"
+            f"[a0][a1]amix=inputs=2:duration=longest:dropout_transition=0[aout]"
         )
         
         cmd = [
@@ -188,7 +210,7 @@ class VideoComposer:
             "-i", music_path,
             "-filter_complex", filter_complex,
             "-map", "[aout]",
-            "-t", f"{voice_duration:.3f}",
+            "-t", f"{total_duration:.3f}",
             "-c:a", "aac",
             "-b:a", AUDIO_BITRATE,
             output_path
@@ -219,8 +241,8 @@ class VideoComposer:
     ) -> bool:
         """Create video from one or multiple images and an audio track.
 
-        If `image_path` is a list, this will create a slideshow that divides the
-        audio duration equally across the images.
+        If `image_path` is a list, this will create a slideshow where each image
+        displays for at least 5 seconds (or audio_duration / num_images, whichever is longer).
         """
         # Ensure output directory exists
         os.makedirs(os.path.dirname(output_path), exist_ok=True)
@@ -256,7 +278,16 @@ class VideoComposer:
         else:
             # Multiple images: build inputs and filter_complex to concat them
             num = len(images)
-            seg = audio_duration / num
+            # Enforce minimum 5 seconds per slide
+            min_slide_duration = 5.0
+            seg_from_audio = audio_duration / num
+            seg = max(seg_from_audio, min_slide_duration)
+            
+            # Total video duration is at least (num_images * 5) seconds
+            # but will be longer if audio duration / num_images is already > 5
+            total_duration = seg * num
+            
+            print(f"[INFO] Slideshow: {num} images, {seg:.2f}s per image (min 5s), total {total_duration:.2f}s")
 
             cmd = [ffmpeg_path, "-y"]
             for img in images:
@@ -275,7 +306,9 @@ class VideoComposer:
 
             filter_complex = ';'.join(vf_parts)
 
-            cmd.extend(["-filter_complex", filter_complex, "-map", "[vout]", "-map", f"{num}:a", "-r", str(VIDEO_FPS), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "copy", "-shortest", os.path.abspath(output_path)])
+            # For multi-image slideshows, do NOT use -shortest because we want each slide to display for its full duration
+            # The audio will be looped to match the video duration
+            cmd.extend(["-filter_complex", filter_complex, "-map", "[vout]", "-map", f"{num}:a", "-r", str(VIDEO_FPS), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", AUDIO_BITRATE, os.path.abspath(output_path)])
 
         try:
             result = subprocess.run(

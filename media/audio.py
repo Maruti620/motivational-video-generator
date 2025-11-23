@@ -4,24 +4,31 @@ import random
 from pathlib import Path
 from typing import Optional
 from config import MUSIC_DIR, OUTPUT_DIR, MAX_RETRIES
-from config import DEFAULT_VOICE_VOLUME, DEFAULT_MUSIC_VOLUME, AUDIO_SAMPLE_RATE, AUDIO_CHANNELS, AUDIO_EXTENSIONS
+from config import DEFAULT_VOICE_VOLUME, DEFAULT_MUSIC_VOLUME, AUDIO_SAMPLE_RATE, AUDIO_CHANNELS, AUDIO_EXTENSIONS, FFMPEG_PATH
+import subprocess
 from utils.helpers import backoff_sleep
 
 def create_tts(quote: str, author: str, out_path: str) -> bool:
-    """Generates TTS audio from quote and author using edge-tts."""
+    """Generates TTS audio from quote and author using edge-tts with optimized voice and speed."""
     import asyncio
     from edge_tts import Communicate
     
-    text = f"{quote}. — by {author}."
+    text = f"....{quote}...... Please like and subscribe!"
     
     # Ensure output directory exists
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     
     async def text_to_speech():
-        """Async function to generate TTS using edge-tts."""
+        """Async function to generate TTS using edge-tts with best voice configuration."""
         tmp_path = out_path + ".tmp"
         try:
-            communicate = Communicate(text=text, voice="en-US-AriaNeural")
+            # Use en-US-GuyNeural for deep, powerful male voice (most reliable)
+            # rate="-30%" makes speech 30% slower for better clarity and impact
+            communicate = Communicate(
+                text=text,
+                voice="en-US-GuyNeural",  # Deep, professional male voice
+                rate="-10%"               # 30% slower for better clarity
+            )
             await communicate.save(tmp_path)
             
             # Verify file was created before replacing
@@ -94,6 +101,6 @@ def cleanup_temp_files(directory: str, pattern: str = "*.tmp"):
     for tmp_file in glob.glob(os.path.join(directory, pattern)):
         try:
             os.remove(tmp_file)
-            print(f"[EMOJI] Cleaned up: {tmp_file}")
+            print(f"[CLEANUP] Cleaned up: {tmp_file}")
         except Exception as e:
             print(f"[WARNING] Failed to clean up {tmp_file}: {e}")

@@ -38,66 +38,118 @@ class ImageGenerator:
     def try_pexels(self, dest_path: str) -> bool:
         """Try to download image from Pexels."""
         if not PEXELS_KEY:
+            print("[SKIP] Pexels API key not configured")
+            return False
+        
+        # Check if key looks valid (should be at least 40 chars for v1 API)
+        if len(PEXELS_KEY) < 40:
+            print("[ERROR] Pexels API key appears invalid (too short)")
+            print("        Get a valid key from: https://www.pexels.com/api/new/")
             return False
             
         print("[SEARCH] Searching Pexels for background image...")
         
         for term in random.sample(self.search_terms, min(3, len(self.search_terms))):
-            data = safe_request_json(
-                "https://api.pexels.com/v1/search",
-                headers={"Authorization": PEXELS_KEY},
-                params={
-                    "query": term, 
-                    "orientation": "portrait", 
-                    "per_page": 20, 
-                    "size": "large"
-                },
-            )
-            
-            if data and data.get("photos"):
-                # Prefer higher quality images
-                valid_photos = [
-                    p for p in data["photos"] 
-                    if p.get("width", 0) >= VIDEO_WIDTH and p.get("height", 0) >= VIDEO_HEIGHT
-                ]
+            try:
+                response = requests.get(
+                    "https://api.pexels.com/v1/search",
+                    headers={"Authorization": PEXELS_KEY},
+                    params={
+                        "query": term, 
+                        "orientation": "portrait", 
+                        "per_page": 20, 
+                        "size": "large"
+                    },
+                    timeout=10
+                )
                 
-                if not valid_photos:
-                    valid_photos = data["photos"]  # Fall back to all photos
+                if response.status_code == 401:
+                    print(f"[ERROR] Pexels API Authentication Failed (401)")
+                    print(f"        Your API key may be invalid or expired")
+                    print(f"        Get a new key from: https://www.pexels.com/api/new/")
+                    return False
+                elif response.status_code == 429:
+                    print(f"[WARN] Pexels rate limit exceeded - switching to Pixabay")
+                    return False
+                elif response.status_code != 200:
+                    print(f"[WARN] Pexels API error {response.status_code} for term '{term}'")
+                    continue
+                
+                data = response.json()
+                
+                if data and data.get("photos"):
+                    # Prefer higher quality images
+                    valid_photos = [
+                        p for p in data["photos"] 
+                        if p.get("width", 0) >= VIDEO_WIDTH and p.get("height", 0) >= VIDEO_HEIGHT
+                    ]
                     
-                photo = random.choice(valid_photos)
-                image_url = (photo.get("src", {}).get("portrait") or 
-                            photo.get("src", {}).get("large") or 
-                            photo.get("src", {}).get("original"))
-                
-                if image_url and download_file(image_url, dest_path, min_bytes=50 * 1024):
-                    print(f"[OK] Downloaded Pexels image: {term}")
-                    return True
+                    if not valid_photos:
+                        valid_photos = data["photos"]  # Fall back to all photos
+                        
+                    photo = random.choice(valid_photos)
+                    image_url = (photo.get("src", {}).get("portrait") or 
+                                photo.get("src", {}).get("large") or 
+                                photo.get("src", {}).get("original"))
+                    
+                    if image_url and download_file(image_url, dest_path, min_bytes=50 * 1024):
+                        print(f"[OK] Downloaded Pexels image: {term}")
+                        return True
+                        
+            except requests.exceptions.Timeout:
+                print(f"[WARN] Pexels request timeout for term '{term}'")
+                continue
+            except Exception as e:
+                print(f"[WARN] Pexels error: {str(e)}")
+                continue
                     
         return False
 
     def try_pixabay(self, dest_path: str) -> bool:
         """Try to download image from Pixabay."""
         if not PIXABAY_KEY:
+            print("[SKIP] Pixabay API key not configured")
+            return False
+        
+        if len(PIXABAY_KEY) < 30:
+            print("[ERROR] Pixabay API key appears invalid (too short)")
+            print("        Get a valid key from: https://pixabay.com/api/")
             return False
             
         print("[SEARCH] Searching Pixabay for background image...")
         
-        data = safe_request_json(
-            "https://pixabay.com/api/",
-            params={
-                "key": PIXABAY_KEY, 
-                "orientation": "vertical", 
-                "per_page": 30, 
-                "q": "nature landscape motivational inspirational beautiful scenery",
-                "min_width": VIDEO_WIDTH,
-                "min_height": VIDEO_HEIGHT,
-                "editors_choice": "true"  # Higher quality images
-            },
-        )
-        
-        if data and data.get("hits"):
-            # Filter by minimum size and prefer higher resolution
-            valid_hits = [
+        try:
+            response = requests.get(
+                "https://pixabay.com/api/",
+                params={
+                    "key": PIXABAY_KEY, 
+                    "orientation": "vertical", 
+                    "per_page": 30, 
+                    "q": "nature landscape motivational inspirational beautiful scenery",
+                    "min_width": VIDEO_WIDTH,
+                    "min_height": VIDEO_HEIGHT,
+                    "editors_choice": "true"  # Higher quality images
+                },
+                timeout=10
+            )
+            
+            if response.status_code == 400:
+                print(f"[ERROR] Pixabay API Invalid Request (400)")
+                print(f"        Your API key may be invalid")
+                print(f"        Get a new key from: https://pixabay.com/api/")
+                return False
+            elif response.status_code == 401:
+                print(f"[ERROR] Pixabay API Authentication Failed (401)")
+                return False
+            elif response.status_code != 200:
+                print(f"[WARN] Pixabay API error {response.status_code}")
+                return False
+            
+            data = response.json()
+            
+            if data and data.get("hits"):
+                # Filter by minimum size and prefer higher resolution
+                valid_hits = [
                 hit for hit in data["hits"]
                 if hit.get("imageWidth", 0) >= VIDEO_WIDTH and hit.get("imageHeight", 0) >= VIDEO_HEIGHT
             ]
@@ -111,6 +163,11 @@ class ImageGenerator:
             if image_url and download_file(image_url, dest_path, min_bytes=50 * 1024):
                 print("[OK] Downloaded Pixabay image")
                 return True
+                
+        except requests.exceptions.Timeout:
+            print("[WARN] Pixabay request timeout")
+        except Exception as e:
+            print(f"[WARN] Pixabay error: {str(e)}")
                 
         return False
 
@@ -147,7 +204,7 @@ class ImageGenerator:
                 # Text shadow
                 draw.text((x + 3, y + 3), text, fill=(0, 0, 0, 128), font=font)
                 # Main text
-                draw.text((x, y), text, fill="white", font=font)
+                draw.text((x, y), text, fill="green", font=font)
             except Exception as font_error:
                 print(f"[WARNING] Could not load font for fallback: {font_error}")
             

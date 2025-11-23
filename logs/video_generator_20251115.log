@@ -1,0 +1,372 @@
+2025-11-15 18:16:30,669 - INFO - [CONFIG] Running system health check...
+2025-11-15 18:16:30,670 - INFO - [OK] All output directories ready in: C:\n8n-shorts\motivational_video_generator\output
+2025-11-15 18:16:34,588 - INFO - file_cache is only supported with oauth2client<4.0.0
+2025-11-15 18:16:34,640 - INFO -   [OK] Output directories
+2025-11-15 18:16:34,640 - INFO -   [OK] YouTube authentication
+2025-11-15 18:16:34,641 - INFO -   [OK] FFmpeg
+2025-11-15 18:16:34,642 - INFO - All system checks passed!
+2025-11-15 18:16:34,642 - INFO - [START] Starting video #1
+2025-11-15 18:16:34,644 - INFO - [START] Starting video generation pipeline...
+2025-11-15 18:16:37,127 - INFO - [QUOTE] Quote: "Do Something. If it works, do more of it. If it doesn't, do something else." - Franklin D. Roosevelt (from ZenQuotes (Trending))
+2025-11-15 18:16:41,946 - INFO - [OK] Background image created for slide 0 attempt 0
+2025-11-15 18:16:42,641 - INFO - [OK] Quote image created for slide 0 (attempt 0)
+2025-11-15 18:16:46,360 - INFO - [OK] Background image created for slide 1 attempt 0
+2025-11-15 18:16:46,672 - INFO - [OK] Quote image created for slide 1 (attempt 0)
+2025-11-15 18:16:49,844 - INFO - [OK] Background image created for slide 2 attempt 0
+2025-11-15 18:16:50,151 - INFO - [OK] Quote image created for slide 2 (attempt 0)
+2025-11-15 18:16:53,829 - INFO - [OK] Background image created for slide 3 attempt 0
+2025-11-15 18:16:54,126 - INFO - [OK] Quote image created for slide 3 (attempt 0)
+2025-11-15 18:16:57,331 - INFO - [OK] Background image created for slide 4 attempt 0
+2025-11-15 18:16:57,638 - INFO - [OK] Quote image created for slide 4 (attempt 0)
+2025-11-15 18:17:03,456 - INFO - [OK] Voice audio generated (with like/subscribe CTA)
+2025-11-15 18:17:03,486 - INFO - [OK] Background music selected
+2025-11-15 18:17:25,191 - INFO - [OK] Video created: motivational_Franklin_D._Roosevelt_1763210823.mp4
+2025-11-15 18:17:38,059 - INFO - [OK] SEO metadata generated
+2025-11-15 18:17:38,062 - INFO - [OK] Metadata saved
+2025-11-15 18:17:48,707 - INFO - [OK] Video uploaded to YouTube: pTdPiSVo4mU
+2025-11-15 18:17:48,708 - INFO - [OK] Successfully generated video #1
+2025-11-15 18:17:48,709 - INFO - [OK] Total: 1 videos, Success: 100.0%
+2025-11-15 18:17:48,717 - INFO - [COUNTDOWN] Waiting 1 hour(s) until next video...
+2025-11-15 18:47:50,903 - INFO - [START] Starting video #2
+2025-11-15 18:47:50,918 - INFO - [START] Starting video generation pipeline...
+2025-11-15 18:47:52,758 - INFO - [QUOTE] Quote: "Most of us live our lives by accident - we live as it happens. Fulfilment comes when we live our lives on purpose." - Simon Sinek (from ZenQuotes (Trending))
+2025-11-15 18:47:57,196 - INFO - [OK] Background image created for slide 0 attempt 0
+2025-11-15 18:47:57,533 - INFO - [OK] Quote image created for slide 0 (attempt 0)
+2025-11-15 18:48:04,333 - INFO - [OK] Background image created for slide 1 attempt 0
+2025-11-15 18:48:04,838 - INFO - [OK] Quote image created for slide 1 (attempt 0)
+2025-11-15 18:48:08,167 - INFO - [OK] Background image created for slide 2 attempt 0
+2025-11-15 18:48:08,341 - INFO - [OK] Quote image created for slide 2 (attempt 0)
+2025-11-15 18:48:11,821 - INFO - [OK] Background image created for slide 3 attempt 0
+2025-11-15 18:48:12,164 - INFO - [OK] Quote image created for slide 3 (attempt 0)
+2025-11-15 18:48:15,946 - INFO - [OK] Background image created for slide 4 attempt 0
+2025-11-15 18:48:16,216 - INFO - [OK] Quote image created for slide 4 (attempt 0)
+2025-11-15 18:48:20,306 - INFO - [OK] Voice audio generated (with like/subscribe CTA)
+2025-11-15 18:48:20,338 - INFO - [OK] Background music selected
+2025-11-15 18:48:47,789 - INFO - [OK] Video created: motivational_Simon_Sinek_1763212700.mp4
+2025-11-15 18:48:59,830 - INFO - [OK] SEO metadata generated
+2025-11-15 18:48:59,835 - INFO - [OK] Metadata saved
+2025-11-15 18:49:11,911 - INFO - [OK] Video uploaded to YouTube: sav5lvMx3Pk
+2025-11-15 18:49:11,911 - INFO - [OK] Successfully generated video #2
+2025-11-15 18:49:11,912 - INFO - [OK] Total: 2 videos, Success: 100.0%
+2025-11-15 18:49:11,914 - INFO - [COUNTDOWN] Waiting 1 hour(s) until next video...
+2025-11-15 19:19:14,001 - INFO - [START] Starting video #3
+2025-11-15 19:19:14,010 - INFO - [START] Starting video generation pipeline...
+2025-11-15 19:19:17,153 - INFO - [QUOTE] Quote: "In order to control myself I must first accept myself by going with and not against my nature." - Bruce Lee (from ZenQuotes (Trending))
+2025-11-15 19:19:21,265 - INFO - [OK] Background image created for slide 0 attempt 0
+2025-11-15 19:19:21,414 - INFO - [OK] Quote image created for slide 0 (attempt 0)
+2025-11-15 19:19:25,088 - INFO - [OK] Background image created for slide 1 attempt 0
+2025-11-15 19:19:25,376 - INFO - [OK] Quote image created for slide 1 (attempt 0)
+2025-11-15 19:19:27,543 - INFO - [OK] Background image created for slide 2 attempt 0
+2025-11-15 19:19:27,859 - INFO - [OK] Quote image created for slide 2 (attempt 0)
+2025-11-15 19:19:40,110 - INFO - [OK] Background image created for slide 3 attempt 0
+2025-11-15 19:19:40,392 - INFO - [OK] Quote image created for slide 3 (attempt 0)
+2025-11-15 19:19:43,203 - INFO - [OK] Background image created for slide 4 attempt 0
+2025-11-15 19:19:43,333 - INFO - [OK] Quote image created for slide 4 (attempt 0)
+2025-11-15 19:19:46,054 - INFO - [OK] Voice audio generated (with like/subscribe CTA)
+2025-11-15 19:19:46,080 - INFO - [OK] Background music selected
+2025-11-15 19:20:05,283 - INFO - [OK] Video created: motivational_Bruce_Lee_1763214586.mp4
+2025-11-15 19:20:19,542 - INFO - [OK] SEO metadata generated
+2025-11-15 19:20:19,546 - INFO - [OK] Metadata saved
+2025-11-15 19:20:32,438 - INFO - [OK] Video uploaded to YouTube: vWv0IFWBjCQ
+2025-11-15 19:20:32,439 - INFO - [OK] Successfully generated video #3
+2025-11-15 19:20:32,440 - INFO - [OK] Total: 3 videos, Success: 100.0%
+2025-11-15 19:20:32,442 - INFO - [COUNTDOWN] Waiting 1 hour(s) until next video...
+2025-11-15 19:50:34,763 - INFO - [START] Starting video #4
+2025-11-15 19:50:34,773 - INFO - [START] Starting video generation pipeline...
+2025-11-15 19:50:36,271 - INFO - [QUOTE] Quote: "Live your life and forget your age." - Norman Vincent Peale (from ZenQuotes (Trending))
+2025-11-15 19:50:42,053 - INFO - [OK] Background image created for slide 0 attempt 0
+2025-11-15 19:50:42,279 - INFO - [OK] Quote image created for slide 0 (attempt 0)
+2025-11-15 19:50:44,863 - INFO - [OK] Background image created for slide 1 attempt 0
+2025-11-15 19:50:45,032 - INFO - [OK] Quote image created for slide 1 (attempt 0)
+2025-11-15 19:50:46,845 - INFO - [OK] Background image created for slide 2 attempt 0
+2025-11-15 19:50:47,012 - INFO - [OK] Quote image created for slide 2 (attempt 0)
+2025-11-15 19:50:48,489 - INFO - [OK] Background image created for slide 3 attempt 0
+2025-11-15 19:50:48,662 - INFO - [INFO] Duplicate image detected for slide 3 attempt 0, retrying
+2025-11-15 19:50:51,338 - INFO - [OK] Background image created for slide 3 attempt 1
+2025-11-15 19:50:51,532 - INFO - [OK] Quote image created for slide 3 (attempt 1)
+2025-11-15 19:50:54,086 - INFO - [OK] Background image created for slide 4 attempt 0
+2025-11-15 19:50:54,249 - INFO - [OK] Quote image created for slide 4 (attempt 0)
+2025-11-15 19:50:56,253 - INFO - [OK] Voice audio generated (with like/subscribe CTA)
+2025-11-15 19:50:56,270 - INFO - [OK] Background music selected
+2025-11-15 19:51:16,442 - INFO - [OK] Video created: motivational_Norman_Vincent_Peale_1763216456.mp4
+2025-11-15 19:51:26,041 - INFO - [OK] SEO metadata generated
+2025-11-15 19:51:26,044 - INFO - [OK] Metadata saved
+2025-11-15 19:51:36,069 - INFO - [OK] Video uploaded to YouTube: cyBicQgcwJ8
+2025-11-15 19:51:36,070 - INFO - [OK] Successfully generated video #4
+2025-11-15 19:51:36,070 - INFO - [OK] Total: 4 videos, Success: 100.0%
+2025-11-15 19:51:36,078 - INFO - [COUNTDOWN] Waiting 1 hour(s) until next video...
+2025-11-15 19:56:59,780 - INFO - [INFO] Received interrupt signal. Shutting down gracefully...
+2025-11-15 19:56:59,780 - INFO - [OK] Final Statistics:
+2025-11-15 19:56:59,780 - INFO -    Videos Created: 4
+2025-11-15 19:56:59,781 - INFO -    Videos Uploaded: 4
+2025-11-15 19:56:59,781 - INFO -    Errors: 0
+2025-11-15 19:56:59,781 - INFO -    Success Rate: 100.0%
+2025-11-15 19:56:59,782 - INFO -    Total Uptime: 1.67 hours
+2025-11-15 19:56:59,782 - INFO - [INFO] Auto Video Creator stopped gracefully
+2025-11-15 20:03:39,936 - INFO - [START] Starting video generation pipeline...
+2025-11-15 20:03:45,157 - INFO - [QUOTE] Quote: "Man's character is his fate." - Heraclitus (from ZenQuotes (Trending))
+2025-11-15 20:03:50,684 - INFO - [OK] Background image created for slide 0 attempt 0
+2025-11-15 20:03:51,129 - INFO - [OK] Quote image created for slide 0 (attempt 0)
+2025-11-15 20:03:53,964 - INFO - [OK] Background image created for slide 1 attempt 0
+2025-11-15 20:03:54,077 - INFO - [OK] Quote image created for slide 1 (attempt 0)
+2025-11-15 20:03:56,915 - INFO - [OK] Background image created for slide 2 attempt 0
+2025-11-15 20:03:57,109 - INFO - [OK] Quote image created for slide 2 (attempt 0)
+2025-11-15 20:04:00,341 - INFO - [OK] Background image created for slide 3 attempt 0
+2025-11-15 20:04:00,529 - INFO - [OK] Quote image created for slide 3 (attempt 0)
+2025-11-15 20:04:02,306 - INFO - [OK] Background image created for slide 4 attempt 0
+2025-11-15 20:04:02,420 - INFO - [OK] Quote image created for slide 4 (attempt 0)
+2025-11-15 20:04:05,357 - INFO - [OK] Voice audio generated (with like/subscribe CTA)
+2025-11-15 20:04:05,370 - INFO - [OK] Background music selected
+2025-11-15 20:04:25,986 - INFO - [OK] Video created: motivational_Heraclitus_1763217245.mp4
+2025-11-15 20:04:25,986 - INFO - [OPTIMIZE] Auto-optimizing video for YouTube Shorts...
+2025-11-15 20:04:26,126 - WARNING - [WARNING] YouTube optimization failed, using original video
+2025-11-15 20:04:38,943 - INFO - [OK] SEO metadata generated
+2025-11-15 20:04:38,945 - INFO - [OK] Metadata saved
+2025-11-15 20:04:43,009 - INFO - file_cache is only supported with oauth2client<4.0.0
+2025-11-15 20:04:52,600 - INFO - [OK] Video uploaded to YouTube: mYqe_uiIT_M
+2025-11-15 20:13:47,865 - INFO - [START] Starting video generation pipeline...
+2025-11-15 20:13:49,155 - INFO - [QUOTE] Quote: "We are born from a quiet sleep, and we die to a calm awakening" - Zhuangzi (from ZenQuotes (Trending))
+2025-11-15 20:13:52,228 - INFO - [OK] Background image created for slide 0 attempt 0
+2025-11-15 20:13:52,597 - INFO - [OK] Quote image created for slide 0 (attempt 0)
+2025-11-15 20:13:56,502 - INFO - [OK] Background image created for slide 1 attempt 0
+2025-11-15 20:13:56,682 - INFO - [OK] Quote image created for slide 1 (attempt 0)
+2025-11-15 20:13:58,702 - INFO - [OK] Background image created for slide 2 attempt 0
+2025-11-15 20:13:58,817 - INFO - [OK] Quote image created for slide 2 (attempt 0)
+2025-11-15 20:14:02,068 - INFO - [OK] Background image created for slide 3 attempt 0
+2025-11-15 20:14:02,244 - INFO - [OK] Quote image created for slide 3 (attempt 0)
+2025-11-15 20:14:03,743 - INFO - [OK] Background image created for slide 4 attempt 0
+2025-11-15 20:14:03,930 - INFO - [INFO] Duplicate image detected for slide 4 attempt 0, retrying
+2025-11-15 20:14:05,595 - INFO - [OK] Background image created for slide 4 attempt 1
+2025-11-15 20:14:05,778 - INFO - [OK] Quote image created for slide 4 (attempt 1)
+2025-11-15 20:14:08,936 - INFO - [OK] Voice audio generated (with like/subscribe CTA)
+2025-11-15 20:14:08,962 - INFO - [OK] Background music selected
+2025-11-15 20:14:28,567 - INFO - [OK] Video created: motivational_Zhuangzi_1763217848.mp4
+2025-11-15 20:14:28,568 - INFO - [OPTIMIZE] Auto-optimizing video for YouTube Shorts...
+2025-11-15 20:14:28,700 - WARNING - [WARNING] YouTube optimization failed, using original video
+2025-11-15 20:14:42,477 - INFO - [OK] SEO metadata generated
+2025-11-15 20:14:42,478 - INFO - [OK] Metadata saved
+2025-11-15 20:14:43,563 - INFO - file_cache is only supported with oauth2client<4.0.0
+2025-11-15 20:14:50,988 - INFO - [OK] Video uploaded to YouTube: twnkmgw5g74
+2025-11-15 20:40:52,099 - INFO - [START] Starting video generation pipeline...
+2025-11-15 20:40:54,091 - INFO - [QUOTE] Quote: "A wise person should have money in their head, but not in their heart." - Jonathan Swift (from ZenQuotes (Trending))
+2025-11-15 20:40:55,267 - INFO - [OK] Background image created for slide 0 attempt 0
+2025-11-15 20:40:55,392 - INFO - [OK] Quote image created for slide 0 (attempt 0)
+2025-11-15 20:40:57,407 - INFO - [OK] Background image created for slide 1 attempt 0
+2025-11-15 20:40:57,522 - INFO - [OK] Quote image created for slide 1 (attempt 0)
+2025-11-15 20:40:59,437 - INFO - [OK] Background image created for slide 2 attempt 0
+2025-11-15 20:40:59,551 - INFO - [OK] Quote image created for slide 2 (attempt 0)
+2025-11-15 20:41:01,962 - INFO - [OK] Background image created for slide 3 attempt 0
+2025-11-15 20:41:02,161 - INFO - [OK] Quote image created for slide 3 (attempt 0)
+2025-11-15 20:41:04,469 - INFO - [OK] Background image created for slide 4 attempt 0
+2025-11-15 20:41:04,677 - INFO - [OK] Quote image created for slide 4 (attempt 0)
+2025-11-15 20:41:06,460 - INFO - [OK] Background image created for slide 5 attempt 0
+2025-11-15 20:41:06,658 - INFO - [OK] Quote image created for slide 5 (attempt 0)
+2025-11-15 20:41:08,979 - INFO - [OK] Background image created for slide 6 attempt 0
+2025-11-15 20:41:09,170 - INFO - [OK] Quote image created for slide 6 (attempt 0)
+2025-11-15 20:41:11,162 - INFO - [OK] Background image created for slide 7 attempt 0
+2025-11-15 20:41:11,276 - INFO - [OK] Quote image created for slide 7 (attempt 0)
+2025-11-15 20:41:13,863 - INFO - [OK] Background image created for slide 8 attempt 0
+2025-11-15 20:41:14,023 - INFO - [OK] Quote image created for slide 8 (attempt 0)
+2025-11-15 20:41:15,570 - INFO - [OK] Background image created for slide 9 attempt 0
+2025-11-15 20:41:15,765 - INFO - [OK] Quote image created for slide 9 (attempt 0)
+2025-11-15 20:41:19,692 - INFO - [OK] Voice audio generated (with like/subscribe CTA)
+2025-11-15 20:41:19,710 - INFO - [OK] Background music selected
+2025-11-15 20:41:47,814 - INFO - [OK] Video created: motivational_Jonathan_Swift_1763219479.mp4
+2025-11-15 20:41:47,814 - INFO - [OPTIMIZE] Auto-optimizing video for YouTube Shorts...
+2025-11-15 20:42:12,735 - INFO - [OK] Video optimized: motivational_Jonathan_Swift_1763219479_youtube.mp4
+2025-11-15 20:42:23,897 - INFO - [OK] SEO metadata generated
+2025-11-15 20:42:23,905 - INFO - [OK] Metadata saved
+2025-11-15 20:42:23,906 - INFO - [UPLOAD] Preparing to upload file: C:\n8n-shorts\motivational_video_generator\output\optimized\motivational_Jonathan_Swift_1763219479_youtube.mp4
+2025-11-15 20:42:24,694 - INFO - file_cache is only supported with oauth2client<4.0.0
+2025-11-15 20:42:45,367 - INFO - [OK] Video uploaded to YouTube: SB-sdvk5uHQ
+2025-11-15 20:47:17,346 - INFO - [START] Starting video generation pipeline...
+2025-11-15 20:47:19,227 - INFO - [QUOTE] Quote: "Genius is the ability to act rightly without precedent - the power to do the right thing the first time." - Elbert Hubbard (from ZenQuotes (Trending))
+2025-11-15 20:47:21,620 - INFO - [OK] Background image created for slide 0 attempt 0
+2025-11-15 20:47:21,960 - INFO - [OK] Quote image created for slide 0 (attempt 0)
+2025-11-15 20:47:25,362 - INFO - [OK] Background image created for slide 1 attempt 0
+2025-11-15 20:47:25,550 - INFO - [OK] Quote image created for slide 1 (attempt 0)
+2025-11-15 20:47:26,952 - INFO - [OK] Background image created for slide 2 attempt 0
+2025-11-15 20:47:27,145 - INFO - [OK] Quote image created for slide 2 (attempt 0)
+2025-11-15 20:47:28,430 - INFO - [OK] Background image created for slide 3 attempt 0
+2025-11-15 20:47:28,673 - INFO - [OK] Quote image created for slide 3 (attempt 0)
+2025-11-15 20:47:30,839 - INFO - [OK] Background image created for slide 4 attempt 0
+2025-11-15 20:47:31,037 - INFO - [OK] Quote image created for slide 4 (attempt 0)
+2025-11-15 20:47:33,283 - INFO - [OK] Background image created for slide 5 attempt 0
+2025-11-15 20:47:33,460 - INFO - [OK] Quote image created for slide 5 (attempt 0)
+2025-11-15 20:47:37,170 - INFO - [OK] Background image created for slide 6 attempt 0
+2025-11-15 20:47:37,362 - INFO - [OK] Quote image created for slide 6 (attempt 0)
+2025-11-15 20:47:39,457 - INFO - [OK] Background image created for slide 7 attempt 0
+2025-11-15 20:47:39,652 - INFO - [OK] Quote image created for slide 7 (attempt 0)
+2025-11-15 20:47:41,529 - INFO - [OK] Background image created for slide 8 attempt 0
+2025-11-15 20:47:41,649 - INFO - [OK] Quote image created for slide 8 (attempt 0)
+2025-11-15 20:47:44,224 - INFO - [OK] Background image created for slide 9 attempt 0
+2025-11-15 20:47:44,400 - INFO - [OK] Quote image created for slide 9 (attempt 0)
+2025-11-15 20:47:48,723 - INFO - [OK] Voice audio generated (with like/subscribe CTA)
+2025-11-15 20:47:48,744 - INFO - [OK] Background music selected
+2025-11-15 20:48:23,458 - INFO - [OK] Video created: motivational_Elbert_Hubbard_1763219868.mp4
+2025-11-15 20:48:23,459 - INFO - [OPTIMIZE] Auto-optimizing video for YouTube Shorts...
+2025-11-15 20:48:50,066 - INFO - [OK] Video optimized: motivational_Elbert_Hubbard_1763219868_youtube.mp4
+2025-11-15 20:49:02,564 - INFO - [OK] SEO metadata generated
+2025-11-15 20:49:02,572 - INFO - [OK] Metadata saved
+2025-11-15 20:49:02,573 - INFO - [UPLOAD] Preparing to upload file: C:\n8n-shorts\motivational_video_generator\output\optimized\motivational_Elbert_Hubbard_1763219868_youtube.mp4
+2025-11-15 20:49:03,234 - INFO - file_cache is only supported with oauth2client<4.0.0
+2025-11-15 20:49:26,630 - INFO - [OK] Video uploaded to YouTube: fn8DR10jqlc
+2025-11-15 21:06:27,894 - INFO - [CONFIG] Running system health check...
+2025-11-15 21:06:27,897 - INFO - [OK] All output directories ready in: C:\n8n-shorts\motivational_video_generator\output
+2025-11-15 21:06:30,464 - INFO - file_cache is only supported with oauth2client<4.0.0
+2025-11-15 21:06:30,474 - INFO -   [OK] Output directories
+2025-11-15 21:06:30,475 - INFO -   [OK] YouTube authentication
+2025-11-15 21:06:30,475 - INFO -   [OK] FFmpeg
+2025-11-15 21:06:30,475 - INFO - All system checks passed!
+2025-11-15 21:06:30,476 - INFO - [START] Starting video #1
+2025-11-15 21:06:30,476 - INFO - [START] Starting video generation pipeline...
+2025-11-15 21:06:32,290 - INFO - [QUOTE] Quote: "Surround yourself with people who take their work seriously, but not themselves, those who work hard and play hard." - Colin Powell (from ZenQuotes (Trending))
+2025-11-15 21:06:37,741 - INFO - [OK] Background image created for slide 0 attempt 0
+2025-11-15 21:06:38,364 - INFO - [OK] Quote image created for slide 0 (attempt 0)
+2025-11-15 21:06:42,058 - INFO - [OK] Background image created for slide 1 attempt 0
+2025-11-15 21:06:42,262 - INFO - [OK] Quote image created for slide 1 (attempt 0)
+2025-11-15 21:06:45,822 - INFO - [OK] Background image created for slide 2 attempt 0
+2025-11-15 21:06:46,153 - INFO - [OK] Quote image created for slide 2 (attempt 0)
+2025-11-15 21:06:48,124 - INFO - [OK] Background image created for slide 3 attempt 0
+2025-11-15 21:06:48,443 - INFO - [INFO] Duplicate image detected for slide 3 attempt 0, retrying
+2025-11-15 21:06:51,819 - INFO - [OK] Background image created for slide 3 attempt 1
+2025-11-15 21:06:51,977 - INFO - [OK] Quote image created for slide 3 (attempt 1)
+2025-11-15 21:06:54,212 - INFO - [OK] Background image created for slide 4 attempt 0
+2025-11-15 21:06:54,449 - INFO - [OK] Quote image created for slide 4 (attempt 0)
+2025-11-15 21:06:57,526 - INFO - [OK] Background image created for slide 5 attempt 0
+2025-11-15 21:06:57,781 - INFO - [OK] Quote image created for slide 5 (attempt 0)
+2025-11-15 21:07:02,503 - INFO - [OK] Background image created for slide 6 attempt 0
+2025-11-15 21:07:02,811 - INFO - [OK] Quote image created for slide 6 (attempt 0)
+2025-11-15 21:07:05,329 - INFO - [OK] Background image created for slide 7 attempt 0
+2025-11-15 21:07:05,618 - INFO - [OK] Quote image created for slide 7 (attempt 0)
+2025-11-15 21:07:08,207 - INFO - [OK] Background image created for slide 8 attempt 0
+2025-11-15 21:07:08,527 - INFO - [OK] Quote image created for slide 8 (attempt 0)
+2025-11-15 21:07:12,582 - INFO - [OK] Background image created for slide 9 attempt 0
+2025-11-15 21:07:12,903 - INFO - [OK] Quote image created for slide 9 (attempt 0)
+2025-11-15 21:07:16,943 - INFO - [OK] Voice audio generated (with like/subscribe CTA)
+2025-11-15 21:07:16,984 - INFO - [OK] Background music selected
+2025-11-15 21:07:52,142 - INFO - [OK] Video created: motivational_Colin_Powell_1763221036.mp4
+2025-11-15 21:07:52,143 - INFO - [OPTIMIZE] Auto-optimizing video for YouTube Shorts...
+2025-11-15 21:08:19,445 - INFO - [OK] Video optimized: motivational_Colin_Powell_1763221036_youtube.mp4
+2025-11-15 21:08:33,945 - INFO - [OK] SEO metadata generated
+2025-11-15 21:08:33,947 - INFO - [OK] Metadata saved
+2025-11-15 21:08:33,948 - INFO - [UPLOAD] Preparing to upload file: C:\n8n-shorts\motivational_video_generator\output\optimized\motivational_Colin_Powell_1763221036_youtube.mp4
+2025-11-15 21:09:15,109 - INFO - [OK] Video uploaded to YouTube: 5t7AAzAuPzs
+2025-11-15 21:09:15,110 - INFO - [OK] Successfully generated video #1
+2025-11-15 21:09:15,110 - INFO - [OK] Total: 1 videos, Success: 100.0%
+2025-11-15 21:09:15,118 - INFO - [COUNTDOWN] Waiting 1 hour(s) until next video...
+2025-11-15 21:39:17,763 - INFO - [START] Starting video #2
+2025-11-15 21:39:17,788 - INFO - [START] Starting video generation pipeline...
+2025-11-15 21:39:20,600 - INFO - [QUOTE] Quote: "A creative man is motivated by the desire to achieve, not by the desire to beat others." - Ayn Rand (from ZenQuotes (Trending))
+2025-11-15 21:39:24,378 - INFO - [OK] Background image created for slide 0 attempt 0
+2025-11-15 21:39:24,773 - INFO - [OK] Quote image created for slide 0 (attempt 0)
+2025-11-15 21:39:29,044 - INFO - [OK] Background image created for slide 1 attempt 0
+2025-11-15 21:39:29,383 - INFO - [OK] Quote image created for slide 1 (attempt 0)
+2025-11-15 21:39:32,732 - INFO - [OK] Background image created for slide 2 attempt 0
+2025-11-15 21:39:33,003 - INFO - [OK] Quote image created for slide 2 (attempt 0)
+2025-11-15 21:39:36,323 - INFO - [OK] Background image created for slide 3 attempt 0
+2025-11-15 21:39:36,653 - INFO - [OK] Quote image created for slide 3 (attempt 0)
+2025-11-15 21:39:40,317 - INFO - [OK] Background image created for slide 4 attempt 0
+2025-11-15 21:39:40,608 - INFO - [OK] Quote image created for slide 4 (attempt 0)
+2025-11-15 21:39:42,971 - INFO - [OK] Background image created for slide 5 attempt 0
+2025-11-15 21:39:43,328 - INFO - [OK] Quote image created for slide 5 (attempt 0)
+2025-11-15 21:39:46,518 - INFO - [OK] Background image created for slide 6 attempt 0
+2025-11-15 21:39:46,853 - INFO - [OK] Quote image created for slide 6 (attempt 0)
+2025-11-15 21:39:50,165 - INFO - [OK] Background image created for slide 7 attempt 0
+2025-11-15 21:39:50,367 - INFO - [OK] Quote image created for slide 7 (attempt 0)
+2025-11-15 21:39:53,733 - INFO - [OK] Background image created for slide 8 attempt 0
+2025-11-15 21:39:53,936 - INFO - [OK] Quote image created for slide 8 (attempt 0)
+2025-11-15 21:39:57,451 - INFO - [OK] Background image created for slide 9 attempt 0
+2025-11-15 21:39:57,758 - INFO - [OK] Quote image created for slide 9 (attempt 0)
+2025-11-15 21:40:01,148 - INFO - [OK] Voice audio generated (with like/subscribe CTA)
+2025-11-15 21:40:01,205 - INFO - [OK] Background music selected
+2025-11-15 21:40:49,155 - INFO - [OK] Video created: motivational_Ayn_Rand_1763223001.mp4
+2025-11-15 21:40:49,156 - INFO - [OPTIMIZE] Auto-optimizing video for YouTube Shorts...
+2025-11-15 21:41:25,966 - INFO - [OK] Video optimized: motivational_Ayn_Rand_1763223001_youtube.mp4
+2025-11-15 21:41:46,101 - INFO - [OK] SEO metadata generated
+2025-11-15 21:41:46,106 - INFO - [OK] Metadata saved
+2025-11-15 21:41:46,106 - INFO - [UPLOAD] Preparing to upload file: C:\n8n-shorts\motivational_video_generator\output\optimized\motivational_Ayn_Rand_1763223001_youtube.mp4
+2025-11-15 21:42:17,943 - INFO - [OK] Video uploaded to YouTube: LurkgJjU1xw
+2025-11-15 21:42:17,944 - INFO - [OK] Successfully generated video #2
+2025-11-15 21:42:17,945 - INFO - [OK] Total: 2 videos, Success: 100.0%
+2025-11-15 21:42:17,954 - INFO - [COUNTDOWN] Waiting 1 hour(s) until next video...
+2025-11-15 22:12:20,124 - INFO - [START] Starting video #3
+2025-11-15 22:12:20,142 - INFO - [START] Starting video generation pipeline...
+2025-11-15 22:12:22,705 - INFO - [QUOTE] Quote: "You can do nothing to change the past, and the future will never come exactly as you plan or hope for." - Dan Millman (from ZenQuotes (Trending))
+2025-11-15 22:12:24,737 - INFO - [OK] Background image created for slide 0 attempt 0
+2025-11-15 22:12:24,976 - INFO - [OK] Quote image created for slide 0 (attempt 0)
+2025-11-15 22:12:31,424 - INFO - [OK] Background image created for slide 1 attempt 0
+2025-11-15 22:12:31,774 - INFO - [OK] Quote image created for slide 1 (attempt 0)
+2025-11-15 22:12:35,245 - INFO - [OK] Background image created for slide 2 attempt 0
+2025-11-15 22:12:35,619 - INFO - [INFO] Duplicate image detected for slide 2 attempt 0, retrying
+2025-11-15 22:12:39,794 - INFO - [OK] Background image created for slide 2 attempt 1
+2025-11-15 22:12:40,213 - INFO - [OK] Quote image created for slide 2 (attempt 1)
+2025-11-15 22:12:42,488 - INFO - [OK] Background image created for slide 3 attempt 0
+2025-11-15 22:12:42,846 - INFO - [OK] Quote image created for slide 3 (attempt 0)
+2025-11-15 22:12:45,315 - INFO - [OK] Background image created for slide 4 attempt 0
+2025-11-15 22:12:45,649 - INFO - [OK] Quote image created for slide 4 (attempt 0)
+2025-11-15 22:12:49,194 - INFO - [OK] Background image created for slide 5 attempt 0
+2025-11-15 22:12:49,589 - INFO - [OK] Quote image created for slide 5 (attempt 0)
+2025-11-15 22:12:52,101 - INFO - [OK] Background image created for slide 6 attempt 0
+2025-11-15 22:12:52,331 - INFO - [OK] Quote image created for slide 6 (attempt 0)
+2025-11-15 22:12:54,375 - INFO - [OK] Background image created for slide 7 attempt 0
+2025-11-15 22:12:54,689 - INFO - [OK] Quote image created for slide 7 (attempt 0)
+2025-11-15 22:12:59,590 - INFO - [OK] Background image created for slide 8 attempt 0
+2025-11-15 22:12:59,974 - INFO - [OK] Quote image created for slide 8 (attempt 0)
+2025-11-15 22:13:02,318 - INFO - [OK] Background image created for slide 9 attempt 0
+2025-11-15 22:13:02,708 - INFO - [OK] Quote image created for slide 9 (attempt 0)
+2025-11-15 22:13:06,023 - INFO - [OK] Voice audio generated (with like/subscribe CTA)
+2025-11-15 22:13:06,055 - INFO - [OK] Background music selected
+2025-11-15 22:13:55,023 - INFO - [OK] Video created: motivational_Dan_Millman_1763224986.mp4
+2025-11-15 22:13:55,024 - INFO - [OPTIMIZE] Auto-optimizing video for YouTube Shorts...
+2025-11-15 22:14:30,885 - INFO - [OK] Video optimized: motivational_Dan_Millman_1763224986_youtube.mp4
+2025-11-15 22:14:44,739 - INFO - [OK] SEO metadata generated
+2025-11-15 22:14:44,745 - INFO - [OK] Metadata saved
+2025-11-15 22:14:44,745 - INFO - [UPLOAD] Preparing to upload file: C:\n8n-shorts\motivational_video_generator\output\optimized\motivational_Dan_Millman_1763224986_youtube.mp4
+2025-11-15 22:14:47,197 - ERROR - [ERROR] YouTube upload failed
+2025-11-15 22:14:47,198 - INFO - [OK] Successfully generated video #3
+2025-11-15 22:14:47,199 - INFO - [OK] Total: 3 videos, Success: 100.0%
+2025-11-15 22:14:47,202 - INFO - [COUNTDOWN] Waiting 1 hour(s) until next video...
+2025-11-15 22:51:48,488 - INFO - [START] Starting video #4
+2025-11-15 22:51:48,513 - INFO - [START] Starting video generation pipeline...
+2025-11-15 22:51:52,692 - INFO - [QUOTE] Quote: "Education breeds confidence. Confidence breeds hope. Hope breeds peace." - Confucius (from ZenQuotes (Trending))
+2025-11-15 22:51:55,758 - INFO - [OK] Background image created for slide 0 attempt 0
+2025-11-15 22:51:56,110 - INFO - [OK] Quote image created for slide 0 (attempt 0)
+2025-11-15 22:52:01,941 - INFO - [OK] Background image created for slide 1 attempt 0
+2025-11-15 22:52:02,275 - INFO - [OK] Quote image created for slide 1 (attempt 0)
+2025-11-15 22:52:04,167 - INFO - [OK] Background image created for slide 2 attempt 0
+2025-11-15 22:52:04,569 - INFO - [OK] Quote image created for slide 2 (attempt 0)
+2025-11-15 22:52:09,301 - INFO - [OK] Background image created for slide 3 attempt 0
+2025-11-15 22:52:09,576 - INFO - [OK] Quote image created for slide 3 (attempt 0)
+2025-11-15 22:52:13,385 - INFO - [OK] Background image created for slide 4 attempt 0
+2025-11-15 22:52:13,691 - INFO - [OK] Quote image created for slide 4 (attempt 0)
+2025-11-15 22:52:15,733 - INFO - [OK] Background image created for slide 5 attempt 0
+2025-11-15 22:52:15,997 - INFO - [OK] Quote image created for slide 5 (attempt 0)
+2025-11-15 22:52:21,407 - INFO - [OK] Background image created for slide 6 attempt 0
+2025-11-15 22:52:21,731 - INFO - [OK] Quote image created for slide 6 (attempt 0)
+2025-11-15 22:52:24,089 - INFO - [OK] Background image created for slide 7 attempt 0
+2025-11-15 22:52:24,369 - INFO - [OK] Quote image created for slide 7 (attempt 0)
+2025-11-15 22:52:27,537 - INFO - [OK] Background image created for slide 8 attempt 0
+2025-11-15 22:52:27,706 - INFO - [OK] Quote image created for slide 8 (attempt 0)
+2025-11-15 22:52:30,885 - INFO - [OK] Background image created for slide 9 attempt 0
+2025-11-15 22:52:31,204 - INFO - [OK] Quote image created for slide 9 (attempt 0)
+2025-11-15 22:52:36,769 - INFO - [OK] Voice audio generated (with like/subscribe CTA)
+2025-11-15 22:52:36,812 - INFO - [OK] Background music selected
+2025-11-15 22:53:27,497 - INFO - [OK] Video created: motivational_Confucius_1763227356.mp4
+2025-11-15 22:53:27,501 - INFO - [OPTIMIZE] Auto-optimizing video for YouTube Shorts...
+2025-11-15 22:54:06,548 - INFO - [OK] Video optimized: motivational_Confucius_1763227356_youtube.mp4
+2025-11-15 22:54:20,391 - INFO - [OK] SEO metadata generated
+2025-11-15 22:54:20,403 - INFO - [OK] Metadata saved
+2025-11-15 22:54:20,404 - INFO - [UPLOAD] Preparing to upload file: C:\n8n-shorts\motivational_video_generator\output\optimized\motivational_Confucius_1763227356_youtube.mp4
+2025-11-15 22:54:20,828 - ERROR - [ERROR] YouTube upload failed
+2025-11-15 22:54:20,830 - INFO - [OK] Successfully generated video #4
+2025-11-15 22:54:20,831 - INFO - [OK] Total: 4 videos, Success: 100.0%
+2025-11-15 22:54:20,834 - INFO - [COUNTDOWN] Waiting 1 hour(s) until next video...
+2025-11-15 23:00:36,182 - INFO - [INFO] Received interrupt signal. Shutting down gracefully...
+2025-11-15 23:00:36,183 - INFO - [OK] Final Statistics:
+2025-11-15 23:00:36,184 - INFO -    Videos Created: 4
+2025-11-15 23:00:36,184 - INFO -    Videos Uploaded: 2
+2025-11-15 23:00:36,185 - INFO -    Errors: 0
+2025-11-15 23:00:36,185 - INFO -    Success Rate: 100.0%
+2025-11-15 23:00:36,188 - INFO -    Total Uptime: 1.9 hours
+2025-11-15 23:00:36,188 - INFO - [INFO] Auto Video Creator stopped gracefully

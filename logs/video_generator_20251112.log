@@ -29,3 +29,208 @@
 2025-11-12 18:05:31,478 - INFO -    Success Rate: 100.0%
 2025-11-12 18:05:31,481 - INFO -    Total Uptime: 0.03 hours
 2025-11-12 18:05:31,483 - INFO - [EMOJI] Auto Video Creator stopped gracefully
+2025-11-12 18:37:58,421 - INFO - [CONFIG] Running system health check...
+2025-11-12 18:37:58,423 - INFO - [OK] All output directories ready in: C:\n8n-shorts\motivational_video_generator\output
+2025-11-12 18:38:01,343 - INFO - file_cache is only supported with oauth2client<4.0.0
+2025-11-12 18:38:01,381 - INFO -   [OK] Output directories
+2025-11-12 18:38:01,382 - INFO -   [OK] YouTube authentication
+2025-11-12 18:38:01,382 - INFO -   [OK] FFmpeg
+2025-11-12 18:38:01,383 - INFO - [EMOJI] All system checks passed!
+2025-11-12 18:38:01,383 - INFO - [START] Starting video #1
+2025-11-12 18:38:01,383 - INFO - [START] Starting video generation pipeline...
+2025-11-12 18:38:03,477 - INFO - [QUOTE] Quote: "Y'know, the real reason why I was such a failure in the sense of being unable to make any sort of a living was because I was really not motivated. I had no motivation." - Paul Twitchell (from API Ninjas)
+2025-11-12 18:40:10,077 - INFO - [OK] Background image created
+2025-11-12 18:40:10,240 - INFO - [OK] Quote image created
+2025-11-12 18:40:13,129 - INFO - [OK] Voice audio generated
+2025-11-12 18:40:13,167 - INFO - [OK] Background music selected
+2025-11-12 18:40:20,737 - INFO - [OK] Video created: motivational_Paul_Twitchell_1762953013.mp4
+2025-11-12 18:40:30,232 - INFO - [OK] SEO metadata generated
+2025-11-12 18:40:30,234 - INFO - [OK] Metadata saved
+2025-11-12 18:40:35,342 - INFO - [OK] Video uploaded to YouTube: aRjlkPSg7Vs
+2025-11-12 18:40:35,343 - INFO - [OK] Successfully generated video #1
+2025-11-12 18:40:35,343 - INFO - [EMOJI] Total: 1 videos, Success: 100.0%
+2025-11-12 18:40:35,354 - INFO - [COUNTDOWN] Waiting 1 hour(s) until next video...
+2025-11-12 18:56:22,360 - INFO - [EMOJI] Received interrupt signal. Shutting down gracefully...
+2025-11-12 18:56:22,362 - INFO - [EMOJI] Final Statistics:
+2025-11-12 18:56:22,363 - INFO -    Videos Created: 1
+2025-11-12 18:56:22,364 - INFO -    Videos Uploaded: 1
+2025-11-12 18:56:22,365 - INFO -    Errors: 0
+2025-11-12 18:56:22,365 - INFO -    Success Rate: 100.0%
+2025-11-12 18:56:22,366 - INFO -    Total Uptime: 0.31 hours
+2025-11-12 18:56:22,367 - INFO - [EMOJI] Auto Video Creator stopped gracefully
+2025-11-12 19:10:44,812 - INFO - [CONFIG] Running system health check...
+2025-11-12 19:10:44,814 - INFO - [OK] All output directories ready in: C:\n8n-shorts\motivational_video_generator\output
+2025-11-12 19:10:45,513 - INFO - file_cache is only supported with oauth2client<4.0.0
+2025-11-12 19:10:45,520 - INFO -   [OK] Output directories
+2025-11-12 19:10:45,521 - INFO -   [OK] YouTube authentication
+2025-11-12 19:10:45,521 - INFO -   [OK] FFmpeg
+2025-11-12 19:10:45,521 - INFO - All system checks passed!
+2025-11-12 19:10:45,521 - INFO - [START] Starting video #1
+2025-11-12 19:10:45,522 - INFO - [START] Starting video generation pipeline...
+2025-11-12 19:10:46,553 - INFO - [QUOTE] Quote: "A word does not frighten the man who, in acting, feels no fear." - Sophocles (from API Ninjas)
+2025-11-12 19:10:48,796 - INFO - [OK] Background image created
+2025-11-12 19:10:49,121 - INFO - [OK] Quote image created
+2025-11-12 19:10:51,417 - INFO - [OK] Voice audio generated
+2025-11-12 19:10:51,428 - INFO - [OK] Background music selected
+2025-11-12 19:10:57,197 - INFO - [OK] Video created: motivational_Sophocles_1762954851.mp4
+2025-11-12 19:11:10,830 - INFO - [OK] SEO metadata generated
+2025-11-12 19:11:10,832 - INFO - [OK] Metadata saved
+2025-11-12 19:11:15,635 - INFO - [OK] Video uploaded to YouTube: Dp8OO1nqNHw
+2025-11-12 19:11:15,636 - INFO - [OK] Successfully generated video #1
+2025-11-12 19:11:15,636 - INFO - [OK] Total: 1 videos, Success: 100.0%
+2025-11-12 19:11:15,643 - INFO - [COUNTDOWN] Waiting 1 hour(s) until next video...
+2025-11-12 19:21:49,546 - INFO - [INFO] Received interrupt signal. Shutting down gracefully...
+2025-11-12 19:21:49,568 - INFO - [OK] Final Statistics:
+2025-11-12 19:21:49,568 - INFO -    Videos Created: 1
+2025-11-12 19:21:49,569 - INFO -    Videos Uploaded: 1
+2025-11-12 19:21:49,569 - INFO -    Errors: 0
+2025-11-12 19:21:49,569 - INFO -    Success Rate: 100.0%
+2025-11-12 19:21:49,571 - INFO -    Total Uptime: 0.18 hours
+2025-11-12 19:21:49,571 - INFO - [INFO] Auto Video Creator stopped gracefully
+2025-11-12 19:22:28,113 - INFO - [CONFIG] Running system health check...
+2025-11-12 19:22:28,114 - INFO - [OK] All output directories ready in: C:\n8n-shorts\motivational_video_generator\output
+2025-11-12 19:22:28,703 - INFO - file_cache is only supported with oauth2client<4.0.0
+2025-11-12 19:22:28,709 - INFO -   [OK] Output directories
+2025-11-12 19:22:28,709 - INFO -   [OK] YouTube authentication
+2025-11-12 19:22:28,709 - INFO -   [OK] FFmpeg
+2025-11-12 19:22:28,710 - INFO - All system checks passed!
+2025-11-12 19:22:28,710 - INFO - [START] Starting video #1
+2025-11-12 19:22:28,710 - INFO - [START] Starting video generation pipeline...
+2025-11-12 19:22:29,644 - INFO - [QUOTE] Quote: "The thinner the ice, the more anxious is everyone to see whether it will bear." - Josh Billings (from API Ninjas)
+2025-11-12 19:22:49,729 - INFO - [OK] Background image created
+2025-11-12 19:22:50,069 - INFO - [OK] Quote image created
+2025-11-12 19:22:53,333 - INFO - [OK] Voice audio generated
+2025-11-12 19:22:53,356 - INFO - [OK] Background music selected
+2025-11-12 19:23:00,363 - INFO - [OK] Video created: motivational_Josh_Billings_1762955573.mp4
+2025-11-12 19:23:10,995 - INFO - [OK] SEO metadata generated
+2025-11-12 19:23:10,997 - INFO - [OK] Metadata saved
+2025-11-12 19:23:15,545 - INFO - [OK] Video uploaded to YouTube: YSSm1J-YWCc
+2025-11-12 19:23:15,545 - INFO - [OK] Successfully generated video #1
+2025-11-12 19:23:15,545 - INFO - [OK] Total: 1 videos, Success: 100.0%
+2025-11-12 19:23:15,547 - INFO - [COUNTDOWN] Waiting 1 hour(s) until next video...
+2025-11-12 19:54:17,629 - INFO - [INFO] Received interrupt signal. Shutting down gracefully...
+2025-11-12 19:54:17,657 - INFO - [OK] Final Statistics:
+2025-11-12 19:54:17,658 - INFO -    Videos Created: 1
+2025-11-12 19:54:17,658 - INFO -    Videos Uploaded: 1
+2025-11-12 19:54:17,659 - INFO -    Errors: 0
+2025-11-12 19:54:17,660 - INFO -    Success Rate: 100.0%
+2025-11-12 19:54:17,662 - INFO -    Total Uptime: 0.53 hours
+2025-11-12 19:54:17,662 - INFO - [INFO] Auto Video Creator stopped gracefully
+2025-11-12 19:57:08,242 - INFO - [CONFIG] Running system health check...
+2025-11-12 19:57:08,243 - INFO - [OK] All output directories ready in: C:\n8n-shorts\motivational_video_generator\output
+2025-11-12 19:57:09,580 - INFO - file_cache is only supported with oauth2client<4.0.0
+2025-11-12 19:57:09,586 - INFO -   [OK] Output directories
+2025-11-12 19:57:09,586 - INFO -   [OK] YouTube authentication
+2025-11-12 19:57:09,586 - INFO -   [OK] FFmpeg
+2025-11-12 19:57:09,586 - INFO - All system checks passed!
+2025-11-12 19:57:09,587 - INFO - [START] Starting video #1
+2025-11-12 19:57:09,587 - INFO - [START] Starting video generation pipeline...
+2025-11-12 19:57:12,107 - INFO - [QUOTE] Quote: "Sometimes it's the smallest decisions that can change your life forever." - Keri Russell (from API Ninjas)
+2025-11-12 19:57:15,112 - INFO - [OK] Background image created for slide 0 attempt 0
+2025-11-12 19:57:15,405 - INFO - [OK] Quote image created for slide 0 (attempt 0)
+2025-11-12 19:57:35,647 - INFO - [OK] Background image created for slide 1 attempt 0
+2025-11-12 19:57:35,818 - INFO - [OK] Quote image created for slide 1 (attempt 0)
+2025-11-12 19:57:55,040 - INFO - [OK] Background image created for slide 2 attempt 0
+2025-11-12 19:57:55,195 - INFO - [OK] Quote image created for slide 2 (attempt 0)
+2025-11-12 19:58:13,730 - INFO - [OK] Background image created for slide 3 attempt 0
+2025-11-12 19:58:13,858 - INFO - [OK] Quote image created for slide 3 (attempt 0)
+2025-11-12 19:58:33,852 - INFO - [OK] Background image created for slide 4 attempt 0
+2025-11-12 19:58:34,029 - INFO - [OK] Quote image created for slide 4 (attempt 0)
+2025-11-12 19:58:37,387 - INFO - [OK] Voice audio generated
+2025-11-12 19:58:37,403 - INFO - [OK] Background music selected
+2025-11-12 19:58:44,577 - INFO - [OK] Video created: motivational_Keri_Russell_1762957717.mp4
+2025-11-12 19:59:00,482 - INFO - [OK] SEO metadata generated
+2025-11-12 19:59:00,483 - INFO - [OK] Metadata saved
+2025-11-12 19:59:06,399 - INFO - [OK] Video uploaded to YouTube: IYnIVX3Ow-0
+2025-11-12 19:59:06,400 - INFO - [OK] Successfully generated video #1
+2025-11-12 19:59:06,400 - INFO - [OK] Total: 1 videos, Success: 100.0%
+2025-11-12 19:59:06,407 - INFO - [COUNTDOWN] Waiting 1 hour(s) until next video...
+2025-11-12 20:59:09,652 - INFO - [START] Starting video #2
+2025-11-12 20:59:09,681 - INFO - [START] Starting video generation pipeline...
+2025-11-12 20:59:12,575 - INFO - [QUOTE] Quote: "Never stay in a bad marriage, and don't hang around with psycho coke fiends." - Joe Rogan (from API Ninjas)
+2025-11-12 20:59:36,993 - INFO - [OK] Background image created for slide 0 attempt 0
+2025-11-12 20:59:37,299 - INFO - [OK] Quote image created for slide 0 (attempt 0)
+2025-11-12 20:59:41,484 - INFO - [OK] Background image created for slide 1 attempt 0
+2025-11-12 20:59:41,778 - INFO - [OK] Quote image created for slide 1 (attempt 0)
+2025-11-12 20:59:44,787 - INFO - [OK] Background image created for slide 2 attempt 0
+2025-11-12 20:59:45,126 - INFO - [OK] Quote image created for slide 2 (attempt 0)
+2025-11-12 20:59:47,066 - INFO - [OK] Background image created for slide 3 attempt 0
+2025-11-12 20:59:47,359 - INFO - [OK] Quote image created for slide 3 (attempt 0)
+2025-11-12 21:00:09,801 - INFO - [OK] Background image created for slide 4 attempt 0
+2025-11-12 21:00:10,147 - INFO - [OK] Quote image created for slide 4 (attempt 0)
+2025-11-12 21:00:13,655 - INFO - [OK] Voice audio generated
+2025-11-12 21:00:13,685 - INFO - [OK] Background music selected
+2025-11-12 21:00:29,184 - INFO - [OK] Video created: motivational_Joe_Rogan_1762961413.mp4
+2025-11-12 21:00:44,311 - INFO - [OK] SEO metadata generated
+2025-11-12 21:00:44,320 - INFO - [OK] Metadata saved
+2025-11-12 21:00:50,860 - INFO - [OK] Video uploaded to YouTube: znNje31qcOQ
+2025-11-12 21:00:50,864 - INFO - [OK] Successfully generated video #2
+2025-11-12 21:00:50,867 - INFO - [OK] Total: 2 videos, Success: 100.0%
+2025-11-12 21:00:50,871 - INFO - [COUNTDOWN] Waiting 1 hour(s) until next video...
+2025-11-12 22:21:33,730 - INFO - [START] Starting video #3
+2025-11-12 22:21:33,751 - INFO - [START] Starting video generation pipeline...
+2025-11-12 22:21:36,715 - INFO - [QUOTE] Quote: "You can be in Tokyo or Alberta at four in the morning in your hotel and you can still practice if you feel like it. A trombone cannot do that at four in the morning." - Toots Thielemans (from API Ninjas)
+2025-11-12 22:22:07,117 - INFO - [OK] Background image created for slide 0 attempt 0
+2025-11-12 22:22:07,540 - INFO - [OK] Quote image created for slide 0 (attempt 0)
+2025-11-12 22:22:28,620 - INFO - [OK] Background image created for slide 1 attempt 0
+2025-11-12 22:22:29,015 - INFO - [OK] Quote image created for slide 1 (attempt 0)
+2025-11-12 22:22:51,051 - INFO - [OK] Background image created for slide 2 attempt 0
+2025-11-12 22:22:51,386 - INFO - [OK] Quote image created for slide 2 (attempt 0)
+2025-11-12 22:23:10,371 - INFO - [OK] Background image created for slide 3 attempt 0
+2025-11-12 22:23:10,514 - INFO - [OK] Quote image created for slide 3 (attempt 0)
+2025-11-12 22:23:30,592 - INFO - [OK] Background image created for slide 4 attempt 0
+2025-11-12 22:23:30,921 - INFO - [OK] Quote image created for slide 4 (attempt 0)
+2025-11-12 22:23:34,886 - INFO - [OK] Voice audio generated
+2025-11-12 22:23:34,923 - INFO - [OK] Background music selected
+2025-11-12 22:23:49,872 - INFO - [OK] Video created: motivational_Toots_Thielemans_1762966414.mp4
+2025-11-12 22:24:05,804 - INFO - [OK] SEO metadata generated
+2025-11-12 22:24:05,811 - INFO - [OK] Metadata saved
+2025-11-12 22:24:05,848 - ERROR - [ERROR] YouTube upload failed
+2025-11-12 22:24:05,849 - INFO - [OK] Successfully generated video #3
+2025-11-12 22:24:05,850 - INFO - [OK] Total: 3 videos, Success: 100.0%
+2025-11-12 22:24:05,852 - INFO - [COUNTDOWN] Waiting 1 hour(s) until next video...
+2025-11-12 22:24:38,790 - INFO - [INFO] Received interrupt signal. Shutting down gracefully...
+2025-11-12 22:24:38,791 - INFO - [OK] Final Statistics:
+2025-11-12 22:24:38,792 - INFO -    Videos Created: 3
+2025-11-12 22:24:38,793 - INFO -    Videos Uploaded: 2
+2025-11-12 22:24:38,794 - INFO -    Errors: 0
+2025-11-12 22:24:38,794 - INFO -    Success Rate: 100.0%
+2025-11-12 22:24:38,796 - INFO -    Total Uptime: 2.46 hours
+2025-11-12 22:24:38,797 - INFO - [INFO] Auto Video Creator stopped gracefully
+2025-11-12 22:24:45,645 - INFO - [CONFIG] Running system health check...
+2025-11-12 22:24:45,653 - INFO - [OK] All output directories ready in: C:\n8n-shorts\motivational_video_generator\output
+2025-11-12 22:24:49,237 - INFO - file_cache is only supported with oauth2client<4.0.0
+2025-11-12 22:24:49,290 - INFO -   [OK] Output directories
+2025-11-12 22:24:49,291 - INFO -   [OK] YouTube authentication
+2025-11-12 22:24:49,292 - INFO -   [OK] FFmpeg
+2025-11-12 22:24:49,292 - INFO - All system checks passed!
+2025-11-12 22:24:49,293 - INFO - [START] Starting video #1
+2025-11-12 22:24:49,293 - INFO - [START] Starting video generation pipeline...
+2025-11-12 22:24:51,469 - INFO - [QUOTE] Quote: "It's time to get real, folks. Hope and change ain't working. Hope and change is not a solution. Hope and change is not a job." - Herman Cain (from API Ninjas)
+2025-11-12 22:24:54,992 - INFO - [OK] Background image created for slide 0 attempt 0
+2025-11-12 22:24:55,708 - INFO - [OK] Quote image created for slide 0 (attempt 0)
+2025-11-12 22:25:19,262 - INFO - [OK] Background image created for slide 1 attempt 0
+2025-11-12 22:25:19,393 - INFO - [OK] Quote image created for slide 1 (attempt 0)
+2025-11-12 22:25:41,406 - INFO - [OK] Background image created for slide 2 attempt 0
+2025-11-12 22:25:41,728 - INFO - [OK] Quote image created for slide 2 (attempt 0)
+2025-11-12 22:26:03,439 - INFO - [OK] Background image created for slide 3 attempt 0
+2025-11-12 22:26:03,721 - INFO - [OK] Quote image created for slide 3 (attempt 0)
+2025-11-12 22:26:25,169 - INFO - [OK] Background image created for slide 4 attempt 0
+2025-11-12 22:26:25,591 - INFO - [OK] Quote image created for slide 4 (attempt 0)
+2025-11-12 22:26:30,398 - INFO - [OK] Voice audio generated
+2025-11-12 22:26:30,433 - INFO - [OK] Background music selected
+2025-11-12 22:26:42,165 - INFO - [OK] Video created: motivational_Herman_Cain_1762966590.mp4
+2025-11-12 22:26:51,042 - INFO - [OK] SEO metadata generated
+2025-11-12 22:26:51,045 - INFO - [OK] Metadata saved
+2025-11-12 22:26:58,040 - INFO - [OK] Video uploaded to YouTube: lHQ4TfLikfw
+2025-11-12 22:26:58,041 - INFO - [OK] Successfully generated video #1
+2025-11-12 22:26:58,041 - INFO - [OK] Total: 1 videos, Success: 100.0%
+2025-11-12 22:26:58,043 - INFO - [COUNTDOWN] Waiting 1 hour(s) until next video...
+2025-11-12 23:09:41,942 - INFO - [INFO] Received interrupt signal. Shutting down gracefully...
+2025-11-12 23:09:41,956 - INFO - [OK] Final Statistics:
+2025-11-12 23:09:41,956 - INFO -    Videos Created: 1
+2025-11-12 23:09:41,957 - INFO -    Videos Uploaded: 1
+2025-11-12 23:09:41,957 - INFO -    Errors: 0
+2025-11-12 23:09:41,957 - INFO -    Success Rate: 100.0%
+2025-11-12 23:09:41,958 - INFO -    Total Uptime: 0.75 hours
+2025-11-12 23:09:41,959 - INFO - [INFO] Auto Video Creator stopped gracefully

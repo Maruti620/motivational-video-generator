@@ -1,0 +1,52 @@
+2025-11-16 12:02:26,443 - INFO - [CONFIG] Running system health check...
+2025-11-16 12:02:26,445 - INFO - [OK] All output directories ready in: C:\n8n-shorts\motivational_video_generator\output
+2025-11-16 12:02:29,960 - INFO - file_cache is only supported with oauth2client<4.0.0
+2025-11-16 12:02:29,998 - INFO -   [OK] Output directories
+2025-11-16 12:02:29,998 - INFO -   [OK] YouTube authentication
+2025-11-16 12:02:29,999 - INFO -   [OK] FFmpeg
+2025-11-16 12:02:30,000 - INFO - All system checks passed!
+2025-11-16 12:02:30,003 - INFO - [START] Starting video #1
+2025-11-16 12:02:30,006 - INFO - [START] Starting video generation pipeline...
+2025-11-16 12:02:33,320 - INFO - [QUOTE] Quote: "Tradition is the illusion of permanence." - Woody Allen (from ZenQuotes (Trending))
+2025-11-16 12:02:39,065 - INFO - [OK] Background image created for slide 0 attempt 0
+2025-11-16 12:02:39,785 - INFO - [OK] Quote image created for slide 0 (attempt 0)
+2025-11-16 12:02:42,391 - INFO - [OK] Background image created for slide 1 attempt 0
+2025-11-16 12:02:42,733 - INFO - [OK] Quote image created for slide 1 (attempt 0)
+2025-11-16 12:02:45,460 - INFO - [OK] Background image created for slide 2 attempt 0
+2025-11-16 12:02:45,611 - INFO - [OK] Quote image created for slide 2 (attempt 0)
+2025-11-16 12:02:48,893 - INFO - [OK] Background image created for slide 3 attempt 0
+2025-11-16 12:02:49,236 - INFO - [OK] Quote image created for slide 3 (attempt 0)
+2025-11-16 12:02:52,983 - INFO - [OK] Background image created for slide 4 attempt 0
+2025-11-16 12:02:53,299 - INFO - [OK] Quote image created for slide 4 (attempt 0)
+2025-11-16 12:02:55,780 - INFO - [OK] Background image created for slide 5 attempt 0
+2025-11-16 12:02:56,121 - INFO - [OK] Quote image created for slide 5 (attempt 0)
+2025-11-16 12:02:59,463 - INFO - [OK] Background image created for slide 6 attempt 0
+2025-11-16 12:02:59,775 - INFO - [OK] Quote image created for slide 6 (attempt 0)
+2025-11-16 12:03:02,813 - INFO - [OK] Background image created for slide 7 attempt 0
+2025-11-16 12:03:03,081 - INFO - [OK] Quote image created for slide 7 (attempt 0)
+2025-11-16 12:03:05,560 - INFO - [OK] Background image created for slide 8 attempt 0
+2025-11-16 12:03:05,882 - INFO - [OK] Quote image created for slide 8 (attempt 0)
+2025-11-16 12:03:07,960 - INFO - [OK] Background image created for slide 9 attempt 0
+2025-11-16 12:03:08,285 - INFO - [INFO] Duplicate image detected for slide 9 attempt 0, retrying
+2025-11-16 12:03:10,146 - INFO - [OK] Background image created for slide 9 attempt 1
+2025-11-16 12:03:10,290 - INFO - [OK] Quote image created for slide 9 (attempt 1)
+2025-11-16 12:03:15,016 - INFO - [OK] Voice audio generated (with like/subscribe CTA)
+2025-11-16 12:03:15,050 - INFO - [OK] Background music selected
+2025-11-16 12:03:55,788 - INFO - [OK] Video created: motivational_Woody_Allen_1763274795.mp4
+2025-11-16 12:03:55,788 - INFO - [OPTIMIZE] Auto-optimizing video for YouTube Shorts...
+2025-11-16 12:04:22,562 - INFO - [OK] Video optimized: motivational_Woody_Allen_1763274795_youtube.mp4
+2025-11-16 12:04:36,309 - INFO - [OK] SEO metadata generated
+2025-11-16 12:04:36,312 - INFO - [OK] Metadata saved
+2025-11-16 12:04:36,312 - INFO - [UPLOAD] Preparing to upload file: C:\n8n-shorts\motivational_video_generator\output\optimized\motivational_Woody_Allen_1763274795_youtube.mp4
+2025-11-16 12:04:38,164 - ERROR - [ERROR] YouTube upload failed
+2025-11-16 12:04:38,165 - INFO - [OK] Successfully generated video #1
+2025-11-16 12:04:38,165 - INFO - [OK] Total: 1 videos, Success: 100.0%
+2025-11-16 12:04:38,168 - INFO - [COUNTDOWN] Waiting 1 hour(s) until next video...
+2025-11-16 12:13:54,810 - INFO - [INFO] Received interrupt signal. Shutting down gracefully...
+2025-11-16 12:13:54,811 - INFO - [OK] Final Statistics:
+2025-11-16 12:13:54,812 - INFO -    Videos Created: 1
+2025-11-16 12:13:54,812 - INFO -    Videos Uploaded: 0
+2025-11-16 12:13:54,813 - INFO -    Errors: 0
+2025-11-16 12:13:54,813 - INFO -    Success Rate: 100.0%
+2025-11-16 12:13:54,814 - INFO -    Total Uptime: 0.19 hours
+2025-11-16 12:13:54,815 - INFO - [INFO] Auto Video Creator stopped gracefully

@@ -21,11 +21,11 @@ class YouTubeUploader:
             try:
                 from config import YOUTUBE_OAUTH_CLIENT_SECRETS, YOUTUBE_TOKEN_FILE, YOUTUBE_SCOPES
             except ImportError:
-                print("[ERROR] YouTube configuration not found")
+                print("❌ YouTube configuration not found")
                 return False
 
             if not os.path.isfile(YOUTUBE_OAUTH_CLIENT_SECRETS):
-                print(f"[ERROR] OAuth secrets file not found: {YOUTUBE_OAUTH_CLIENT_SECRETS}")
+                print(f"❌ OAuth secrets file not found: {YOUTUBE_OAUTH_CLIENT_SECRETS}")
                 return False
 
             creds = None
@@ -50,20 +50,28 @@ class YouTubeUploader:
 
             self.service = build("youtube", "v3", credentials=creds)
             self.authenticated = True
-            print("[OK] YouTube authentication successful")
+            print("✅ YouTube authentication successful")
             return True
             
         except Exception as e:
-            print(f"[ERROR] YouTube authentication failed: {e}")
+            print(f"❌ YouTube authentication failed: {e}")
             return False
 
     def upload_video(self, video_file: str, meta: Dict) -> Optional[str]:
-        """Upload video to YouTube."""
+        """Upload video to YouTube with retry logic and timeout handling."""
         if not self.authenticated and not self.authenticate():
             return None
 
         try:
             from googleapiclient.http import MediaFileUpload
+            import socket
+            
+            # Set timeout for all socket operations
+            socket.setdefaulttimeout(60)  # 60 second timeout
+            
+            # Get file size for resumable upload optimization
+            file_size = os.path.getsize(video_file)
+            chunksize = 10 * 1024 * 1024  # 10MB chunks (resumable, handles drops)
             
             body = {
                 "snippet": {
@@ -78,19 +86,75 @@ class YouTubeUploader:
                 }
             }
             
-            media = MediaFileUpload(video_file, chunksize=-1, resumable=True, mimetype="video/*")
-            req = self.service.videos().insert(part="snippet,status", body=body, media_body=media)
-            response = None
-            print("Uploading to YouTube...")
-            while response is None:
-                status, response = req.next_chunk()
-                if status:
-                    print(f"Upload progress: {int(status.progress() * 100)}%")
-            print("[OK] Upload complete. Video ID:", response.get("id"))
-            return response.get("id")
+            print(f"[UPLOAD] Starting YouTube upload ({file_size / (1024*1024):.1f} MB)...")
             
+            # Use resumable upload with chunking
+            media = MediaFileUpload(
+                video_file, 
+                chunksize=chunksize, 
+                resumable=True, 
+                mimetype="video/mp4"
+            )
+            
+            req = self.service.videos().insert(
+                part="snippet,status", 
+                body=body, 
+                media_body=media
+            )
+            
+            response = None
+            retry_count = 0
+            max_retries = 3
+            
+            while response is None and retry_count <= max_retries:
+                try:
+                    status, response = req.next_chunk()
+                    
+                    if status:
+                        percent = int(status.progress() * 100)
+                        print(f"[PROGRESS] {percent}% uploaded")
+                        time.sleep(1)  # Avoid rate limiting
+                        
+                except socket.timeout:
+                    retry_count += 1
+                    if retry_count <= max_retries:
+                        wait_time = 30 * (2 ** (retry_count - 1))  # Exponential backoff
+                        print(f"[WARN] Upload timeout (attempt {retry_count}/{max_retries}), retrying in {wait_time}s...")
+                        time.sleep(wait_time)
+                    else:
+                        print(f"[ERROR] Max retries exceeded ({max_retries})")
+                        raise
+                        
+                except Exception as e:
+                    if "HttpError" in str(type(e).__name__):
+                        # YouTube API error
+                        retry_count += 1
+                        if retry_count <= max_retries:
+                            wait_time = 30 * (2 ** (retry_count - 1))
+                            print(f"[WARN] API error: {e}")
+                            print(f"[INFO] Retrying in {wait_time}s...")
+                            time.sleep(wait_time)
+                        else:
+                            raise
+                    else:
+                        raise
+            
+            if response:
+                video_id = response.get("id")
+                print(f"[OK] Upload complete. Video ID: {video_id}")
+                return video_id
+            else:
+                print("[ERROR] Upload failed - no response received")
+                return None
+            
+        except socket.timeout:
+            print("[ERROR] Upload timeout - YouTube server not responding")
+            print("[INFO] Video may still be processing on YouTube")
+            return None
         except Exception as e:
-            print("[EMOJI] Upload failed:", e)
+            print(f"[ERROR] Upload failed: {e}")
+            import traceback
+            traceback.print_exc()
             return None
 
 # Global uploader instance
